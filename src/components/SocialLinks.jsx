@@ -23,7 +23,7 @@ const socialLinks = [
   {
     name: "Instagram",
     displayName: "Instagram",
-    subText: "@Lumen_Lumen",
+    subText: "@lumen.devs",
     icon: Instagram,
     url: "https://www.instagram.com/lumen.devs/?hl=id",
     color: "#E4405F",

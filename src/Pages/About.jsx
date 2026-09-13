@@ -1,5 +1,5 @@
 import React, { useEffect, memo, useMemo } from "react"
-import { Code, Award, Globe, ArrowUpRight, UserCheck, Github, Linkedin, ShieldCheck, Zap } from "lucide-react"
+import { Code, Award, Globe, ArrowUpRight, UserCheck, Github, Linkedin, Instagram, ShieldCheck, Zap } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
 import { useTranslation } from "react-i18next"
@@ -10,18 +10,18 @@ import { useTranslation } from "react-i18next"
 
 const TEAM = [
   {
-    name: "Lumen",
+    name: "Yoel Bulacia",
     photo: "team-Lumen.jpg",
     roleKey: "developer",
-    linkedin: "https://www.linkedin.com/in/Lumen-Lumen/",
-    github: "https://github.com/lumen-org",
+    linkedin: "https://www.linkedin.com/in/bulacia-yoel/",
+    github: "https://github.com/1Benji-1",
   },
   {
     name: "Isabel Vaquera",
     photo: "team-isabel.jpg",
     roleKey: "pm",
-    linkedin: "",
-    github: "",
+    linkedin: "https://bo.linkedin.com/in/isabel-vaquera-7a909a373",
+    instagram: "https://www.instagram.com/vaq.isa",
   },
 ]
 
@@ -73,7 +73,7 @@ const TeamCard = memo(({ member, animation }) => {
         {t(`about.team.${member.roleKey}.bio`)}
       </p>
 
-      {(member.linkedin || member.github) && (
+      {(member.linkedin || member.github || member.instagram) && (
         <div className="mt-5 flex items-center gap-3">
           {member.linkedin && (
             <a
@@ -84,6 +84,17 @@ const TeamCard = memo(({ member, animation }) => {
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-400 transition-colors hover:border-slate-300 hover:text-slate-900"
             >
               <Linkedin className="w-4 h-4" />
+            </a>
+          )}
+          {member.instagram && (
+            <a
+              href={member.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${member.name} Instagram`}
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-400 transition-colors hover:border-slate-300 hover:text-slate-900"
+            >
+              <Instagram className="w-4 h-4" />
             </a>
           )}
           {member.github && (

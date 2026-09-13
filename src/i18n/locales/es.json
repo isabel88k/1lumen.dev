@@ -2,16 +2,20 @@
   "nav": {
     "home": "Inicio",
     "about": "Nosotros",
-    "projects": "Proyectos",
+    "projects": "Soluciones",
     "contact": "Contacto"
   },
   "home": {
     "role1": "El Futuro Digital de tu",
     "role2": "Empresa",
-    "words": ["Rendimiento", "Innovación", "Utilidad"],
-    "description": "Transformamos la forma en que opera tu negocio. Diseñamos y desarrollamos soluciones digitales creadas exactamente para resolver las necesidades únicas de tu empresa, automatizar tus procesos y ayudarte a crecer.",
+    "words": [
+      "Rendimiento",
+      "Innovación",
+      "Utilidad"
+    ],
+    "description": "Modernizamos la operación de tu negocio. Desarrollamos software a medida para automatizar tareas clave, simplificar tu día a día e impulsar tu crecimiento.",
     "projects": "Ver Soluciones",
-    "contact": "Agenda una Consulta",
+    "contact": "Consultas",
     "capabilitiesTitle": "Lo que hacemos por tu negocio",
     "capabilitiesSubtitle": "Tecnología pensada para hacer tu operación más simple, rápida y rentable.",
     "capabilities": {
@@ -145,7 +149,7 @@
       }
     },
     "showcase": {
-      "badge": "Casos de Éxito",
+      "badge": "Portfolio",
       "title": "Proyectos Destacados",
       "subtitle": "Un vistazo a algunas de las soluciones digitales que hemos construido e implementado.",
       "seeDetails": "Ver más detalles"
@@ -179,5 +183,16 @@
       "send": "Enviar Mensaje",
       "sending": "Enviando..."
     }
+  },
+  "footer": {
+    "tagline": "Creamos software y sistemas a medida para llevar tu negocio al siguiente nivel.",
+    "linksTitle": "Navegación",
+    "contactTitle": "Contacto",
+    "location": "Santa Cruz de la Sierra, Bolivia",
+    "ctaTitle": "¿Tienes un proyecto?",
+    "ctaDesc": "Cuéntanos tu idea y te ayudamos a hacerla realidad.",
+    "ctaButton": "Escríbenos",
+    "rights": "Todos los derechos reservados.",
+    "backToTop": "Volver arriba"
   }
 }

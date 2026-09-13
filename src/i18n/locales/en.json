@@ -2,16 +2,20 @@
   "nav": {
     "home": "Home",
     "about": "About Us",
-    "projects": "Projects",
+    "projects": "Solutions",
     "contact": "Contact"
   },
   "home": {
     "role1": "The Digital Future of Your",
     "role2": "Business",
-    "words": ["Performance", "Innovation", "Utility"],
-    "description": "We transform how your business operates. We design and build digital solutions specifically tailored to address your company's unique needs, automate operations, and drive real growth.",
+    "words": [
+      "Performance",
+      "Innovation",
+      "Utility"
+    ],
+    "description": "We modernize your business operations. We build custom software to automate key tasks, simplify your day-to-day, and drive your growth.",
     "projects": "View Solutions",
-    "contact": "Schedule a Call",
+    "contact": "Inquiries",
     "capabilitiesTitle": "What we do for your business",
     "capabilitiesSubtitle": "Technology built to make your operations simpler, faster, and more profitable.",
     "capabilities": {
@@ -145,7 +149,7 @@
       }
     },
     "showcase": {
-      "badge": "Case Studies",
+      "badge": "Portfolio",
       "title": "Featured Projects",
       "subtitle": "A glimpse into some of the digital solutions we have crafted and deployed.",
       "seeDetails": "View details"
@@ -179,5 +183,16 @@
       "send": "Send Message",
       "sending": "Sending..."
     }
+  },
+  "footer": {
+    "tagline": "We build custom software and systems to take your business to the next level.",
+    "linksTitle": "Navigation",
+    "contactTitle": "Contact",
+    "location": "Santa Cruz de la Sierra, Bolivia",
+    "ctaTitle": "Have a project?",
+    "ctaDesc": "Tell us your idea and we'll help you make it real.",
+    "ctaButton": "Get in touch",
+    "rights": "All rights reserved.",
+    "backToTop": "Back to top"
   }
 }

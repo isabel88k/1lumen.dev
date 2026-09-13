@@ -21,9 +21,9 @@ const ERASING_SPEED = 50
 const PAUSE_DURATION = 2000
 
 const SOCIAL_LINKS = [
-  { icon: Github, link: "https://github.com/lumen-org", label: "GitHub Profile" },
-  { icon: Linkedin, link: "https://www.linkedin.com/in/Lumen-Lumen/", label: "LinkedIn Profile" },
-  { icon: Instagram, link: "https://www.instagram.com/Lumen_Lumen/?hl=id", label: "Instagram Profile" },
+  { icon: Github, link: "https://github.com/1Benji-1", label: "GitHub Profile" },
+  { icon: Linkedin, link: "https://www.linkedin.com/in/bulacia-yoel", label: "LinkedIn Profile" },
+  { icon: Instagram, link: "https://www.instagram.com/lumen.devs/?hl=id", label: "Instagram Profile" },
 ]
 
 /* Terminal boot sequence — decorative, updated for corporate context */
