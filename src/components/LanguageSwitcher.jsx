@@ -1,25 +1,19 @@
-import React from "react";
 import { useTranslation } from "react-i18next";
 import { Languages } from "lucide-react";
 
-const LanguageSwitcher = () => {
-  const { i18n } = useTranslation();
-
-  const toggleLanguage = () => {
-    const newLang = i18n.language.startsWith("es") ? "en" : "es";
-    i18n.changeLanguage(newLang);
-  };
+export default function LanguageSwitcher() {
+  const { t, i18n } = useTranslation();
+  const isSpanish = i18n.language.startsWith("es");
 
   return (
     <button
-      onClick={toggleLanguage}
-      className="flex items-center gap-1 px-3 py-1.5 rounded-full border border-slate-200 bg-white text-sm font-medium text-slate-600 shadow-sm hover:text-slate-900 hover:bg-slate-50 transition-colors"
-      aria-label="Cambiar idioma / Switch language"
+      type="button"
+      onClick={() => i18n.changeLanguage(isSpanish ? "en" : "es")}
+      className="inline-flex items-center gap-1.5 rounded-lg border border-[#C9DAEA] bg-[#F4F7F9] px-3 py-2 text-sm font-medium text-[#242423] transition-colors hover:bg-[#C9DAEA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#242423]"
+      aria-label={t("nav.switchLanguage")}
     >
-      <Languages className="w-4 h-4" />
-      {i18n.language.startsWith("es") ? "EN" : "ES"}
+      <Languages aria-hidden="true" className="size-4" />
+      {isSpanish ? "EN" : "ES"}
     </button>
   );
-};
-
-export default LanguageSwitcher;
+}

@@ -3,19 +3,16 @@
     "home": "Home",
     "about": "About Us",
     "projects": "Solutions",
-    "contact": "Contact"
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Switch to Spanish"
   },
   "home": {
-    "role1": "The Digital Future of Your",
-    "role2": "Business",
-    "words": [
-      "Performance",
-      "Innovation",
-      "Utility"
-    ],
-    "description": "We modernize your business operations. We build custom software to automate key tasks, simplify your day-to-day, and drive your growth.",
-    "projects": "View Solutions",
-    "contact": "Inquiries",
+    "headline": "Illuminating your company's digital path",
+    "description": "We build custom software, web platforms, catalogs, and digital systems to help modern businesses grow.",
+    "projects": "Explore Solutions",
+    "contact": "Start a Project",
     "capabilitiesTitle": "What we do for your business",
     "capabilitiesSubtitle": "Technology built to make your operations simpler, faster, and more profitable.",
     "capabilities": {
@@ -37,8 +34,8 @@
   },
   "about": {
     "title": "About Us",
-    "heroTitle": "We build software that simplifies and scales your business.",
-    "description": "At Lumen, we turn operational complexity into simple, agile, and efficient digital platforms. We analyze your company's real needs to craft custom tools that automate workflows and support your growth.",
+    "heroTitle": "We build technology that helps real businesses grow.",
+    "description": "We’re a software and web development studio. We build custom systems, web platforms, and tools that simplify daily operations, automate tasks, and help your business grow.",
     "promiseTitle": "Our Quality Commitment",
     "quote": "We deliver reliable, maintainable software tailored specifically to your business goals.",
     "teamTitle": "Founding Team",
@@ -53,24 +50,53 @@
       }
     },
     "stats": {
-      "projects": "Systems Deployed",
-      "projectsDesc": "Active solutions empowering businesses",
-      "certificates": "Quality Assurance",
-      "certificatesDesc": "Modern standards & best practices",
-      "experience": "Years of Experience",
-      "experienceDesc": "Delivering reliable & useful technology"
+      "projects": "Delivered systems",
+      "projectsDesc": "Solutions used by real businesses.",
+      "certificates": "Quality guarantee",
+      "certificatesDesc": "We review every delivery before it goes live.",
+      "experience": "Years of experience",
+      "experienceDesc": "Building software and web platforms."
     }
   },
   "website": {
     "title": "Solutions & Products",
-    "subtitle": "From ready-to-deploy software licenses to 100% custom-built platforms.",
-    "seeMore": "See more projects",
-    "seeLess": "See less",
+    "subtitle": "We help businesses digitize sales, bookings, and daily operations with tools built around the way they work.",
+    "solutions": {
+      "videoLabels": {
+        "example": "Visual example",
+        "walkthrough": "How it works"
+      },
+      "catalogs": {
+        "badge": "Ideal for shops, retailers, and brands",
+        "title": "Web Presence & Catalogs with Ordering",
+        "description": "Showcase your products around the clock in a mobile-friendly catalog. Customers choose what to buy, and you receive organized orders directly in WhatsApp or a web dashboard.",
+        "benefits": [
+          "Product catalog with photos, prices, and categories",
+          "Order items and quantities in one place",
+          "Share your catalog with a link or QR code"
+        ],
+        "cta": "I want a catalog with ordering",
+        "contactMsg": "Hi! I’m interested in a website with a product catalog and ordering through WhatsApp or a web dashboard."
+      },
+      "reservations": {
+        "badge": "Ideal for restaurants, cafés, clinics, and service providers",
+        "title": "Digital Menus & Bookings",
+        "description": "Customers scan a QR code or open a link to browse your interactive menu, reserve a table, or book an appointment in a few steps.",
+        "benefits": [
+          "Menus or service lists customers can browse on their phones",
+          "Easy updates to prices and availability",
+          "Reservations and appointments organized by date and time"
+        ],
+        "cta": "I want a menu or booking system",
+        "contactMsg": "Hi! I’m interested in a digital menu or booking system to manage tables or appointments for my business."
+      }
+    },
     "pos": {
-      "badge": "COMING SOON",
-      "title": "Lumen POS",
-      "subtitle": "The most complete and scalable Point of Sale system for your business. Manage sales, inventory, and streamline operations with our tailored plans.",
+      "badge": "Lumen POS",
+      "title": "Business Management & Point of Sale",
+      "subtitle": "Manage sales, inventory, and operations from one point-of-sale system that grows with your business.",
       "billing": {
+        "label": "Billing period",
         "monthly": "Monthly",
         "quarterly": "Quarterly",
         "annual": "Annual",
@@ -105,53 +131,23 @@
           "f3": "Unlimited users",
           "f4": "24/7 Dedicated support"
         }
-      }
-    },
-    "custom": {
-      "badge": "CUSTOM DEVELOPMENT",
-      "title": "If you can imagine it, we can build it",
-      "subtitle": "No matter the scale or complexity. We design, build, and maintain the exact software your company needs.",
-      "cta": "Tell us about your project",
-      "contactMsg": "Hello! I'd like to tell you about a custom project I want to develop.",
-      "services": {
-        "webSystems": {
-          "badge": "Management & Operations",
-          "title": "Web Systems & Control Panels",
-          "desc": "We digitize and automate your business operations with centralized, intuitive dashboards built for your daily workflows.",
-          "h1": "Real-time metrics",
-          "h2": "Role & access control",
-          "h3": "Automated workflows"
+      },
+      "pillars": {
+        "sales": {
+          "title": "Cash & Sales Management",
+          "description": "Open, close, and reconcile registers instantly."
         },
-        "mobile": {
-          "badge": "iOS & Android",
-          "title": "Mobile Applications",
-          "desc": "Put your services in your customers' hands or equip your field teams with fast, modern, and user-friendly apps.",
-          "h1": "Intuitive UX/UI design",
-          "h2": "Notifications & alerts",
-          "h3": "Cloud synchronization"
+        "inventory": {
+          "title": "Real-Time Inventory",
+          "description": "Stock alerts and inventory tracking by location."
         },
-        "platforms": {
-          "badge": "Sales & Presence",
-          "title": "Web Platforms & Portals",
-          "desc": "High-performance corporate sites and transactional portals crafted to turn visitors into loyal customers.",
-          "h1": "Ultra-fast load times",
-          "h2": "Mobile-optimized",
-          "h3": "Catalogs & self-service"
-        },
-        "integrations": {
-          "badge": "Connectivity",
-          "title": "Integrations & APIs",
-          "desc": "We integrate your digital ecosystem: payment gateways, electronic invoicing, WhatsApp, CRMs, and existing tools.",
-          "h1": "Local payment gateways",
-          "h2": "WhatsApp & automations",
-          "h3": "Secure & scalable APIs"
+        "reports": {
+          "title": "Smart Reporting",
+          "description": "Clear metrics to guide business decisions."
         }
       }
     },
     "showcase": {
-      "badge": "Portfolio",
-      "title": "Featured Projects",
-      "subtitle": "A glimpse into some of the digital solutions we have crafted and deployed.",
       "seeDetails": "View details"
     }
   },
@@ -174,15 +170,16 @@
   "contact": {
     "title": "Let's connect",
     "subtitle": "Whether you need to automate a process or build a system from scratch, we're ready to help you.",
-    "cardTitle": "Get in touch",
-    "cardSubtitle": "Send us an email and let's discuss your company's requirements.",
-    "form": {
-      "name": "Name",
-      "email": "Email",
-      "message": "Project details or message",
-      "send": "Send Message",
-      "sending": "Sending..."
-    }
+    "cardTitle": "Let's talk directly",
+    "cardSubtitle": "Message us on WhatsApp or by email. We’ll get back to you as soon as we can.",
+    "socialTitle": "Social media",
+    "messageLabel": "Message for your inquiry",
+    "clearMessage": "Remove message",
+    "whatsapp": "Direct WhatsApp",
+    "openGmail": "Open Gmail",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "copyError": "The email could not be copied. You can select and copy it manually."
   },
   "footer": {
     "tagline": "We build custom software and systems to take your business to the next level.",

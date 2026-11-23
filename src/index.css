@@ -1,18 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-.font-comfortaa {
-  font-family: "Comfortaa", sans-serif;
+@layer base {
+  html {
+    @apply font-sans;
+  }
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Poppins", system-ui, sans-serif;
   scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: rgba(15, 23, 42, 0.25) rgba(15, 23, 42, 0.05);
@@ -21,8 +20,12 @@
 html,
 body {
   overflow-x: hidden;
-  background: #ffffff;
+  background: #FFFFFF;
   scroll-behavior: smooth !important;
+}
+
+#root {
+  isolation: isolate;
 }
 
 @keyframes blob {

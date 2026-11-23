@@ -1,42 +1,33 @@
-import React, { useState, useEffect } from "react";
-import { Share2, User, Mail, MessageSquare, Send } from "lucide-react";
-import SocialLinks from "../components/SocialLinks";
-import Swal from "sweetalert2";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import axios from "axios";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail, MessageCircle, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import SocialLinks from "../components/SocialLinks";
+import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_URL } from "../utils/contact";
+import { MagneticButton, RevealText, SpotlightCard } from "../components/MotionPrimitives";
 
-const ContactPage = () => {
+export default function ContactPage() {
   const { t } = useTranslation();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState("");
+  const [showMessage, setShowMessage] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("");
 
   useEffect(() => {
-    AOS.init({
-      once: false,
-    });
-
-    // Pre-fill message from URL query param (if coming from external link)
     const params = new URLSearchParams(window.location.search);
-    const prefilledMsg = params.get("msg");
-    if (prefilledMsg) {
-      setFormData((prev) => ({ ...prev, message: prefilledMsg }));
-      window.history.replaceState({}, "", window.location.pathname + window.location.hash);
-      setTimeout(() => {
-        const contactEl = document.getElementById("Contact");
-        if (contactEl) contactEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 300);
+    const initialMessage = params.get("msg");
+    if (initialMessage) {
+      setMessage(initialMessage);
+      setShowMessage(true);
+      const url = new URL(window.location.href);
+      url.searchParams.delete("msg");
+      window.history.replaceState(window.history.state, "", url);
+      document.getElementById("Contact")?.scrollIntoView();
     }
 
-    // In-page smooth event listener (no page reload)
-    const handlePrefill = (e) => {
-      if (e.detail?.message) {
-        setFormData((prev) => ({ ...prev, message: e.detail.message }));
+    const handlePrefill = (event) => {
+      const prefilled = event.detail?.message;
+      if (typeof prefilled === "string" && prefilled.trim()) {
+        setMessage(prefilled);
+        setShowMessage(true);
       }
     };
 
@@ -44,191 +35,124 @@ const ContactPage = () => {
     return () => window.removeEventListener("prefill-contact", handlePrefill);
   }, []);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+  useEffect(() => {
+    if (!copyStatus) return;
+    const timer = window.setTimeout(() => setCopyStatus(""), 2500);
+    return () => window.clearTimeout(timer);
+  }, [copyStatus]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("copyError");
+    }
   };
 
-  const handleSubmit = async (e) => {
-  e.preventDefault();
-  setIsSubmitting(true);
-
-  Swal.fire({
-    title: "Enviando Mensaje...",
-    html: "Por favor espera mientras enviamos tu mensaje.",
-    allowOutsideClick: false,
-    didOpen: () => Swal.showLoading(),
-  });
-
-  try {
-    const formSubmitUrl = "https://formsubmit.co/ajax/Lumenvaca178@gmail.com";
-
-    const submitData = {
-      name: formData.name,
-      email: formData.email,
-      message: formData.message,
-      _subject: "Nuevo Mensaje de tu Website Web",
-      _captcha: "false",
-      _template: "table",
-      _replyto: formData.email,
-    };
-
-    const response = await axios.post(formSubmitUrl, submitData, {
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-    });
-
-    console.log("Respuesta FormSubmit:", response.data);
-
-    Swal.fire({
-      title: "¡Éxito!",
-      text: "¡Tu mensaje ha sido enviado correctamente!",
-      icon: "success",
-      confirmButtonColor: "#333333",
-      timer: 2000,
-      timerProgressBar: true,
-    });
-
-    setFormData({
-      name: "",
-      email: "",
-      message: "",
-    });
-  } catch (error) {
-    console.error("Error real:", error?.response?.data || error.message);
-
-    Swal.fire({
-      title: "¡Error!",
-      text: "Ocurrió un error real al enviar el mensaje.",
-      icon: "error",
-      confirmButtonColor: "#333333",
-    });
-  } finally {
-    setIsSubmitting(false);
-  }
-};
+  const encodedMessage = encodeURIComponent(message.trim());
+  const whatsappHref = encodedMessage ? `${WHATSAPP_URL}?text=${encodedMessage}` : WHATSAPP_URL;
+  const gmailHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT_EMAIL}${encodedMessage ? `&body=${encodedMessage}` : ""}`;
 
   return (
-    <div className="px-[5%] sm:px-[5%] lg:px-[10%] bg-white" >
-      <div className="text-center lg:mt-[5%] mt-10 mb-2 sm:px-0 px-[5%]">
-        <h2
-          data-aos="fade-down"
-          data-aos-duration="1000"
-          className="inline-block text-3xl md:text-5xl font-bold text-center mx-auto text-slate-900"
-        >
-          <span
-            >
-            {t("contact.title")}
-          </span>
-        </h2>
-        <p
-          data-aos="fade-up"
-          data-aos-duration="1100"
-          className="text-slate-500 max-w-2xl mx-auto text-sm md:text-base mt-2"
-        >
-          {t("contact.subtitle")}
-        </p>
-      </div>
+    <section id="Contact" aria-labelledby="contact-title" className="scroll-mt-[70px] border-t border-lumen-ice px-[5%] py-16 text-lumen-dark sm:py-24">
+      <header className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
+        <RevealText id="contact-title" tabIndex={-1} className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          {t("contact.title")}
+        </RevealText>
+        <p className="mt-4 leading-relaxed text-lumen-dark/80 sm:text-lg">{t("contact.subtitle")}</p>
+      </header>
 
-      <div
-        className="h-auto py-10 flex items-center justify-center 2xl:pr-[3.1%] lg:pr-[3.8%]  md:px-0"
-        id="Contact"
-      >
-        <div className="container px-[1%] max-w-3xl mx-auto w-full" >
-          <div
-            className="bg-white border border-slate-200 rounded-3xl shadow-xl p-5 py-10 sm:p-10 transform transition-all duration-500"
-          >
-            <div className="flex justify-between items-start mb-8">
-              <div>
-                <h2 className="text-4xl font-bold mb-3 text-slate-900">
-                  {t("contact.cardTitle")}
-                </h2>
-                <p className="text-slate-500">
-                  {t("contact.cardSubtitle")}
-                </p>
+      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-8 lg:grid-cols-2">
+        <SocialLinks />
+
+        <SpotlightCard as="section" className="flex min-w-0 flex-col justify-between gap-6 rounded-3xl border border-lumen-dark bg-lumen-dark p-6 text-lumen-snow shadow-xl shadow-lumen-dark/20 sm:p-8">
+          <div>
+            <h3 className="font-display text-2xl font-extrabold tracking-tight">{t("contact.cardTitle")}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-lumen-snow/80">{t("contact.cardSubtitle")}</p>
+          </div>
+
+          {showMessage && (
+            <div className="rounded-2xl border border-lumen-ice/25 bg-lumen-snow/5 p-3">
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <label htmlFor="contact-message" className="text-xs font-semibold text-lumen-lime">
+                  {t("contact.messageLabel")}
+                </label>
+                <button
+                  type="button"
+                  aria-label={t("contact.clearMessage")}
+                  className="grid size-7 place-items-center rounded-md hover:bg-lumen-snow/10 focus-visible:outline focus-visible:outline-lumen-lime"
+                  onClick={() => {
+                    setMessage("");
+                    setShowMessage(false);
+                  }}
+                >
+                  <X aria-hidden="true" className="size-4" />
+                </button>
               </div>
-              <Share2 className="w-10 h-10 text-slate-300" />
+              <textarea
+                id="contact-message"
+                rows={3}
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                className="block w-full resize-y rounded-lg border border-lumen-ice/30 bg-lumen-dark px-3 py-2 text-sm text-lumen-snow focus-visible:outline focus-visible:outline-lumen-lime"
+              />
             </div>
+          )}
 
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-6"
-            >
-              <div
-                data-aos="fade-up"
-                data-aos-delay="100"
-                className="relative group"
+          <div className="mt-auto space-y-3">
+            <MagneticButton>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/whatsapp flex items-center gap-3 rounded-2xl bg-lumen-lime px-4 py-3.5 text-lumen-dark transition-[filter] hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lumen-lime"
               >
-                <User className="absolute left-4 top-4 w-5 h-5 text-slate-400 group-focus-within:text-slate-900 transition-colors" />
-                <input
-                  type="text"
-                  name="name"
-                  placeholder={t("contact.form.name")}
-                  value={formData.name}
-                  onChange={handleChange}
-                  disabled={isSubmitting}
-                  className="w-full p-4 pl-12 bg-slate-50 rounded-xl border border-slate-200 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all duration-300 hover:border-slate-300 disabled:opacity-50"
-                  required
-                />
-              </div>
-              <div
-                data-aos="fade-up"
-                data-aos-delay="200"
-                className="relative group"
-              >
-                <Mail className="absolute left-4 top-4 w-5 h-5 text-slate-400 group-focus-within:text-slate-900 transition-colors" />
-                <input
-                  type="email"
-                  name="email"
-                  placeholder={t("contact.form.email")}
-                  value={formData.email}
-                  onChange={handleChange}
-                  disabled={isSubmitting}
-                  className="w-full p-4 pl-12 bg-slate-50 rounded-xl border border-slate-200 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all duration-300 hover:border-slate-300 disabled:opacity-50"
-                  required
-                />
-              </div>
-              <div
-                data-aos="fade-up"
-                data-aos-delay="300"
-                className="relative group"
-              >
-                <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-slate-400 group-focus-within:text-slate-900 transition-colors" />
-                <textarea
-                  name="message"
-                  placeholder={t("contact.form.message")}
-                  value={formData.message}
-                  onChange={handleChange}
-                  disabled={isSubmitting}
-                  className="w-full resize-none p-4 pl-12 bg-slate-50 rounded-xl border border-slate-200 placeholder-slate-400 text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-300 transition-all duration-300 hover:border-slate-300 h-[9.9rem] disabled:opacity-50"
-                  required
-                />
-              </div>
-              <button
-                data-aos="fade-up"
-                data-aos-delay="400"
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-slate-900 text-white py-4 rounded-xl font-semibold transition-all duration-300 hover:bg-slate-800 hover:scale-[1.02] hover:shadow-lg active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
-              >
-                <Send className="w-5 h-5" />
-                {isSubmitting ? t("contact.form.sending") : t("contact.form.send")}
-              </button>
-            </form>
+                <span aria-hidden="true" className="relative grid size-8 shrink-0 place-items-center rounded-full bg-lumen-dark text-lumen-lime">
+                  <span className="pointer-events-none absolute inset-0 rounded-full ring-2 ring-lumen-lime/40 motion-safe:animate-[ping_2.8s_ease-out_infinite]" />
+                  <MessageCircle className="relative size-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-sm font-bold">{t("contact.whatsapp")}</span>
+                  <span className="block text-sm">{WHATSAPP_NUMBER}</span>
+                </span>
+                <ArrowUpRight aria-hidden="true" className="ml-auto size-5 shrink-0 motion-safe:transition-transform motion-safe:group-hover/whatsapp:-translate-y-0.5 motion-safe:group-hover/whatsapp:translate-x-0.5" />
+              </a>
+            </MagneticButton>
 
-            <div className="mt-10 pt-6 border-t border-slate-200 flex justify-center space-x-6">
-              <SocialLinks />
+            <div className="rounded-2xl border border-lumen-snow/15 bg-lumen-snow/5 p-4">
+              <p className="flex items-center gap-2 break-all text-sm font-semibold">
+                <Mail aria-hidden="true" className="size-4 shrink-0" />
+                {CONTACT_EMAIL}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <a
+                  href={gmailHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-lumen-ice/25 px-2.5 py-2 text-xs font-semibold transition-colors hover:bg-lumen-snow/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lumen-lime"
+                >
+                  {t("contact.openGmail")}
+                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-lumen-ice/25 px-2.5 py-2 text-xs font-semibold transition-colors hover:bg-lumen-snow/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lumen-lime"
+                >
+                  {copyStatus === "copied" ? <Check aria-hidden="true" className="size-3.5 text-lumen-lime" /> : <Copy aria-hidden="true" className="size-3.5" />}
+                  <span className={copyStatus === "copied" ? "text-lumen-lime" : undefined}>
+                    {t(copyStatus === "copied" ? "contact.copied" : "contact.copyEmail")}
+                  </span>
+                </button>
+              </div>
+              <p role="status" className={copyStatus === "copyError" ? "mt-2 text-xs text-lumen-lime" : "sr-only"}>
+                {copyStatus && t(`contact.${copyStatus}`)}
+              </p>
             </div>
           </div>
-        </div>
+        </SpotlightCard>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default ContactPage;
+}

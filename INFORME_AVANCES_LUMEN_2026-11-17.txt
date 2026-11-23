@@ -1,0 +1,464 @@
+INFORME DE AVANCES Y CONTENIDO DEL PORTAFOLIO LUMEN
+Software & Web Studio
+Fecha de actualización: 17 de noviembre de 2026
+Proyecto: /home/isabel/Documents/portafolio
+
+Este documento resume el trabajo de rediseño realizado hasta ahora y describe
+la versión que actualmente contiene el repositorio. Distingue las funciones
+visibles, los diseños reemplazados y los puntos que todavía requieren revisión.
+No constituye una confirmación de publicación en un dominio de producción.
+
+
+1. OBJETIVO Y ESTADO GENERAL
+---------------------------
+
+El portafolio se ha orientado a presentar a Lumen como un estudio de desarrollo
+de software y plataformas web para negocios. El recorrido principal muestra la
+marca, sus soluciones, la oferta de Lumen POS, el equipo y los canales de contacto.
+
+La dirección visual evolucionó desde una interfaz con numerosos efectos hacia
+una presentación más limpia: fondo blanco, logotipo oficial, tipografía definida,
+contenido comercial organizado y animaciones puntuales.
+
+Orden actual del recorrido:
+  1) Pantalla de bienvenida superpuesta al inicio.
+  2) Barra de navegación fija.
+  3) Inicio: logotipo y laptop flotante con video.
+  4) Soluciones y productos, incluyendo Lumen POS.
+  5) Nosotros: presentación, equipo y métricas.
+  6) Contacto: redes sociales, WhatsApp y correo.
+  7) Pie de página.
+
+
+2. IDENTIDAD VISUAL IMPLEMENTADA
+-------------------------------
+
+Paleta configurada en Tailwind:
+  - lumen-dark: #242423. Negro carbón para textos y superficies oscuras.
+  - lumen-snow: #F4F7F9. Blanco nieve para superficies claras y textos.
+  - lumen-lime: #AFFF00. Verde lima para acciones y acentos seleccionados.
+  - lumen-ice: #C9DAEA. Azul hielo para bordes y detalles suaves.
+
+En las últimas revisiones se autorizó además el blanco puro #FFFFFF para el
+fondo general y el destello final de la bienvenida. Las fotografías y el video
+provisional conservan sus propios colores; no están recoloreados a la paleta.
+
+Se prepararon recursos oficiales de marca transparentes y recortados:
+  - public/lumen-wordmark-dark.png
+  - public/lumen-wordmark-light.png
+  - public/lumen-star.png
+
+El logotipo visual se presenta mediante estos recursos, no como una palabra
+recreada con una fuente genérica. El Navbar usa solo la estrella; el Hero usa
+solo el wordmark; el Footer conserva la composición de wordmark y estrella.
+
+Tipografía:
+  - Plus Jakarta Sans, pesos 600, 700 y 800, para titulares.
+  - Poppins, pesos 400, 500 y 600, para texto general.
+  - Fuentes incorporadas desde Google Fonts y configuradas en Tailwind mediante
+    font-display y font-sans.
+
+
+3. EVOLUCIÓN DEL REDISEÑO
+-----------------------
+
+Primera etapa: identidad y navegación.
+Se incorporaron los archivos oficiales del logo, se reorganizó la navegación
+y se trabajó una bienvenida inspirada en la escritura del saludo de Apple.
+
+Segunda etapa: presentación centrada y contenido comercial.
+El inicio dejó el esquema de dos columnas con terminal y escritura automática.
+Se reorganizaron las secciones de soluciones, equipo y contacto, con textos en
+español e inglés y una oferta comercial más clara.
+
+Tercera etapa: movimiento e interacción.
+Se incorporaron tipografías de estudio, animaciones con Framer Motion,
+contadores, tarjetas con brillo que sigue el cursor y botones magnéticos.
+También hubo versiones con cinta de capacidades, progreso de lectura,
+estrella orbital, efectos de profundidad y elementos ambientales.
+
+Cuarta etapa: limpieza visual, fases A y B.
+Se simplificó el conjunto para reducir distracciones. Se retiraron la cinta
+negra, la barra de progreso, los elementos ambientales, la estrella orbital,
+el conector entre soluciones y la inclinación de videos y tarjetas del equipo.
+La bienvenida de escritura fue reemplazada por una estrella expansiva.
+
+Último ajuste: bienvenida hielo/blanco y nuevo Hero.
+Se eliminó el verde lima de la estrella de bienvenida. El inicio se simplificó
+de nuevo: el titular largo, la descripción y los botones visibles se retiraron
+para dejar únicamente el wordmark y una laptop frontal con video y flotación.
+
+Las versiones intermedias forman parte del avance realizado, pero sus efectos
+retirados no deben interpretarse como funciones visibles de la versión actual.
+
+
+4. PANTALLA DE BIENVENIDA ACTUAL
+------------------------------
+
+Archivos: src/Pages/WelcomeScreen.jsx y src/Pages/WelcomeScreen.css.
+
+La animación dura aproximadamente 2,4 segundos:
+  - De 0 a 1,1 segundos: aparece una estrella SVG de cuatro puntas sobre fondo
+    carbón. Es blanca nieve, con borde y halo azul hielo; flota suavemente.
+  - De 1,1 a 2 segundos: crece de forma acelerada hasta cubrir la pantalla.
+    El destello pasa por azul hielo y termina en blanco puro.
+  - De 2 a 2,4 segundos: el contenedor se desvanece y revela la página.
+  - Al finalizar, se ejecuta onLoadingComplete para retirar la bienvenida.
+
+La página principal se monta debajo de la animación. Mientras esta permanece
+visible, el contenido de fondo queda inactivo para la interacción.
+
+La bienvenida ya no utiliza verde lima. Existe una alternativa breve y sin
+expansión para visitantes con preferencia de movimiento reducido.
+
+
+5. BARRA DE NAVEGACIÓN
+---------------------
+
+Archivo: src/components/Navbar.jsx.
+
+Contiene:
+  - Estrella oficial de aproximadamente 32 px como acceso a Inicio.
+  - Inicio: #Home.
+  - Soluciones: #Projects.
+  - Nosotros: #About.
+  - Contacto: #Contact.
+  - Selector de idioma español/inglés.
+  - Botón destacado de Contacto en verde lima en escritorio y menú móvil.
+
+La barra es fija, indica la sección activa y ajusta el desplazamiento para
+evitar que su altura tape el comienzo de la sección. En móvil utiliza un menú
+desplegable; admite cierre con Escape y retorno del foco al botón del menú.
+
+No contiene el wordmark ni la antigua línea de progreso de lectura. El
+subrayado de enlace activo es un indicador de navegación, no una barra de avance.
+
+
+6. INICIO: LOGO Y LAPTOP FLOTANTE
+-------------------------------
+
+Archivo: src/Pages/Home.jsx.
+
+La composición visible actual incluye:
+  - Fondo blanco plano.
+  - Wordmark oficial oscuro de Lumen, centrado y con presencia destacada.
+  - Mockup frontal de laptop construido con elementos de la interfaz.
+  - Marco carbón con bisel fino, cámara superior y base con detalles azul hielo.
+  - Pantalla de proporción 16:10 con video que ocupa toda su superficie.
+  - Flotación vertical suave en ciclos de seis segundos.
+  - Sombra difusa que cambia de escala y opacidad junto con la flotación.
+
+Video provisional: public/Animation2-1.mp4.
+La ruta está centralizada al comienzo de Home.jsx en:
+  const HERO_LAPTOP_VIDEO = "/Animation2-1.mp4";
+
+El video utiliza autoPlay, loop, muted y playsInline. Se ajusta mediante
+object-cover, por lo que el archivo vertical actual se recorta dentro de la
+pantalla horizontal. Puede sustituirse más adelante por una demostración
+horizontal de una plataforma real.
+
+La flotación se desactiva con la preferencia de movimiento reducido. Esto no
+equivale a desactivar la reproducción automática del video.
+
+Ya no aparecen en el Hero el eslogan largo, la descripción, los botones CTA,
+la estrella orbital, la cuadrícula ni el parallax. La descripción y el título
+SEO continúan definidos en los metadatos de la página.
+
+
+7. SOLUCIONES Y PRODUCTOS
+------------------------
+
+Archivo: src/Pages/Website.jsx. Ancla pública: #Projects.
+
+La sección conserva dos bloques alternados en zigzag en pantallas amplias y
+una disposición apilada para móvil. Cada bloque contiene una explicación,
+beneficios, una acción de contacto y dos videos verticales.
+
+A. Presencia Web & Catálogos con Pedidos
+   Dirigida a tiendas, comercios y marcas. Presenta catálogos disponibles desde
+   el celular y pedidos organizados por WhatsApp o un panel web.
+   Beneficios publicados:
+     - Catálogo con fotos, precios y categorías.
+     - Pedidos con productos y cantidades en un solo lugar.
+     - Difusión mediante enlace o código QR.
+
+B. Menús Digitales & Reservas
+   Dirigida a restaurantes, cafeterías, clínicas y negocios de servicios.
+   Presenta menús digitales, reservas de mesa y agendamiento de citas.
+   Beneficios publicados:
+     - Menú o lista de servicios accesible desde el celular.
+     - Precios y disponibilidad fáciles de actualizar.
+     - Reservas y citas organizadas por fecha y hora.
+
+Los cuatro videos usan actualmente Animation2-1.mp4 como material provisional.
+Sus marcos son rectos, con borde azul hielo y sombra estática. No tienen tilt,
+parallax ni el antiguo conector animado entre bloques.
+
+Los botones de cada solución llevan a Contacto y preparan un mensaje relacionado
+con el servicio elegido. No crean por sí mismos una reserva o un contrato.
+
+
+8. LUMEN POS: CONTENIDO Y NUEVE PRECIOS
+-------------------------------------
+
+La oferta de Lumen POS se encuentra dentro de Soluciones. Presenta sistemas de
+gestión y caja apoyados en tres pilares: ventas, inventario y reportes.
+
+El selector permite alternar entre mensual, trimestral y anual. Conserva la
+píldora deslizante, el cambio animado de precios y las etiquetas promocionales
+de ahorro. Los importes publicados están expresados en bolivianos (Bs):
+
+  Plan          Mensual       Trimestral       Anual
+  Standard       Bs 99          Bs 250          Bs 900
+  Pro            Bs 199         Bs 500          Bs 1.800
+  Enterprise     Bs 399         Bs 1.000        Bs 3.600
+
+Los valores trimestrales y anuales corresponden al periodo completo mostrado,
+no a una cuota mensual equivalente.
+
+Standard:
+  - Módulo de punto de venta.
+  - Gestión básica de inventario.
+  - Un usuario activo.
+  - Soporte estándar.
+
+Pro, destacado como el plan más popular:
+  - Todo lo incluido en Standard.
+  - Reportes avanzados y métricas.
+  - Hasta cinco usuarios.
+  - Soporte prioritario.
+
+Enterprise:
+  - Todo lo incluido en Pro.
+  - Gestión de múltiples sucursales.
+  - Usuarios ilimitados.
+  - Soporte dedicado 24/7.
+
+Las tarjetas mantienen el brillo interactivo y una elevación suave. Sus botones
+utilizan el efecto magnético y preparan una consulta para solicitar una prueba.
+El portafolio muestra esta oferta comercial: no implementa el sistema POS, un
+checkout, cobros automáticos ni el aprovisionamiento de las cuentas ofrecidas.
+
+
+9. NOSOTROS Y EQUIPO
+-------------------
+
+Archivo: src/Pages/About.jsx. Ancla: #About.
+
+Incluye una presentación del estudio, su compromiso de calidad y dos tarjetas:
+  - Yoel Bulacia: Líder de Desarrollo. Fotografía, descripción y enlaces a
+    LinkedIn y GitHub.
+  - Isabel Vaquera: Directora de Proyectos. Fotografía, descripción y enlaces
+    a LinkedIn e Instagram.
+
+Las tarjetas del equipo tienen una elevación discreta al pasar el cursor,
+sin inclinación 3D. Los titulares principales se muestran de forma directa,
+sin revelado palabra por palabra ni subrayados protagonistas.
+
+Métricas publicadas, con contadores que se activan al entrar en pantalla:
+  - 5 sistemas entregados.
+  - 100 % de garantía de calidad.
+  - 4 años de experiencia.
+
+Estos valores son contenido configurado para el sitio, no cálculos extraídos
+en tiempo real de una base de datos ni resultados de una auditoría externa.
+
+
+10. CONTACTO Y REDES SOCIALES
+---------------------------
+
+Archivo: src/Pages/Contact.jsx. Ancla: #Contact.
+
+La sección "Hablemos" está organizada en dos bloques:
+  - Redes sociales: LinkedIn, Instagram, GitHub y TikTok.
+  - Contacto directo: WhatsApp, apertura de Gmail y copia del correo.
+
+Datos publicados y centralizados en src/utils/contact.js:
+  - WhatsApp: +591 76440346.
+  - Correo: Lumenvaca178@gmail.com.
+
+Cuando la consulta procede de una solución o de Lumen POS, aparece un mensaje
+preparado que se puede editar o quitar. Ese texto se incorpora a los enlaces
+de WhatsApp o Gmail. El botón para copiar el correo muestra confirmación y
+contempla un aviso si el navegador no permite copiarlo.
+
+Se sustituyó el formulario de envío tradicional por estas vías directas.
+La web prepara el mensaje; el visitante completa el envío en el servicio externo.
+Se conservan las tarjetas interactivas y el botón magnético de WhatsApp.
+
+
+11. PIE DE PÁGINA
+----------------
+
+Archivo: src/components/Footer.jsx.
+
+Contiene el logo completo, una breve descripción del estudio, enlaces de
+navegación, accesos sociales, correo, WhatsApp, ubicación en Santa Cruz de la
+Sierra (Bolivia), invitación a iniciar un proyecto y botón para volver arriba.
+El año del aviso de derechos se genera automáticamente.
+
+El fondo es blanco plano, con separadores y bordes azul hielo.
+
+
+12. IDIOMAS, BASE TÉCNICA Y ACCESIBILIDAD
+--------------------------------------
+
+Tecnologías principales:
+  - React 18, Vite 5 y Tailwind CSS 3.
+  - Framer Motion para interacciones y animaciones.
+  - React Router para las rutas.
+  - react-i18next para español e inglés.
+  - react-helmet-async para metadatos.
+  - Lucide React para iconos.
+
+Los textos de las secciones se mantienen en:
+  - src/i18n/locales/es.json
+  - src/i18n/locales/en.json
+
+La navegación traduce "Soluciones" como "Solutions". El título SEO principal
+conserva el texto solicitado:
+  Lumen | Software & Web Studio — Iluminando el camino digital de tu empresa
+
+También se mantienen descripción, etiquetas Open Graph y atributo de idioma.
+Esto configura información para buscadores y vistas compartidas; no garantiza
+indexación ni posicionamiento.
+
+Se implementaron estados de foco, etiquetas accesibles, navegación móvil,
+adaptación de tamaños y alternativas de movimiento reducido en varios efectos.
+Estas mejoras no sustituyen una auditoría integral de accesibilidad.
+
+MotionPrimitives.jsx reúne SpotlightCard, MagneticButton, AnimatedCounter y
+RevealText. Algunas primitivas de versiones anteriores permanecen en el código
+aunque ya no se utilicen en la presentación actual.
+
+App.jsx carga de forma diferida Soluciones, Contacto y algunas rutas secundarias.
+Las animaciones activas de estas secciones utilizan Framer Motion; pueden quedar
+dependencias y estilos antiguos en otras partes del proyecto.
+
+
+13. RUTAS Y FUNCIONES PREEXISTENTES CONSERVADAS
+--------------------------------------------
+
+Además de la página principal, el repositorio conserva:
+  - /project/:slug: detalle de proyecto.
+  - /login: acceso.
+  - /dashboard/*: panel protegido.
+  - Vistas administrativas de proyectos, certificados y comentarios.
+  - Una página para rutas no encontradas.
+
+Estas áreas pertenecen a la base existente. No deben contarse como un nuevo
+panel completamente desarrollado o validado durante el rediseño visual.
+
+La sección pública de proyectos destacados se retiró del recorrido de
+Soluciones, pero esto no elimina las rutas y archivos administrativos.
+
+Supabase sigue presente para funciones de autenticación y datos. La aplicación
+requiere configurar VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY. No se incluyen
+credenciales en este informe ni se afirma que el backend productivo esté validado.
+
+
+14. EFECTOS Y ELEMENTOS RETIRADOS
+-------------------------------
+
+En la versión actual ya no se muestran:
+  - La bienvenida de escritura tipo "Hello".
+  - El verde lima en la estrella o el destello de bienvenida.
+  - El antiguo Hero de dos columnas con terminal y efecto de máquina de escribir.
+  - El eslogan largo, descripción y botones visibles del Hero intermedio.
+  - La estrella que orbitaba delante y detrás del titular.
+  - La cuadrícula y el parallax del inicio.
+  - El wordmark y el progreso de lectura del Navbar.
+  - La cinta negra infinita de capacidades.
+  - Los orbes y estrellas flotantes del fondo ambiental.
+  - El conector luminoso entre los dos bloques de soluciones.
+  - El tilt y el parallax de los cuatro videos verticales.
+  - El tilt de las tarjetas del equipo.
+
+El fondo general es uniforme. Esto no elimina los colores de las tarjetas,
+la sombra de la laptop ni las interacciones puntuales que sí se conservaron.
+
+
+15. VERIFICACIONES Y RESULTADOS
+------------------------------
+
+Para preparar este informe se volvió a revisar el código y se ejecutaron el
+17 de noviembre de 2026 las siguientes comprobaciones:
+
+A. npm run build
+   Resultado: correcto, sin errores de compilación.
+   Vite mantiene el aviso de que el paquete principal supera los 500 kB:
+   aproximadamente 669,90 kB minificado y 199,14 kB comprimido con gzip.
+
+B. ESLint con --max-warnings 0
+   Resultado: correcto, sin errores ni advertencias en los 14 archivos revisados:
+   App.jsx; Home.jsx; WelcomeScreen.jsx; Website.jsx; About.jsx; Contact.jsx;
+   Navbar.jsx; Footer.jsx; LanguageSwitcher.jsx; SocialLinks.jsx; LumenLogo.jsx;
+   MotionPrimitives.jsx; utils/contact.js; utils/sectionMotion.js.
+
+Este resultado corresponde a esos archivos; no certifica que todos los módulos
+heredados del repositorio pasen una ejecución global de npm run lint.
+
+En las revisiones visuales anteriores se comprobaron el Hero en escritorio y
+móvil, la reproducción silenciosa del video, la finalización de la bienvenida,
+la ausencia de desbordamiento horizontal en las vistas probadas, los contadores
+y las nueve combinaciones de precios. Esa revisión visual no se repitió hoy.
+
+
+16. PUNTOS PENDIENTES Y MANTENIMIENTO RECOMENDADO
+----------------------------------------------
+
+  1) Sustituir los videos provisionales por demostraciones reales. La laptop
+     se beneficiaría de un archivo horizontal; los cuatro marcos de Soluciones
+     necesitan contenido específico para cada servicio.
+
+  2) Confirmar comercialmente precios, etiquetas de descuento, prestaciones,
+     condiciones de la prueba gratuita y promesas de soporte de Lumen POS.
+     El informe describe lo publicado, no valida esas condiciones comerciales.
+
+  3) Reducir el tamaño del paquete principal si se desea eliminar el aviso de
+     Vite y mejorar la carga inicial. Revisar también peso y carga de videos.
+
+  4) Revisar dependencias, componentes, claves de traducción y estilos heredados
+     que ya no se utilizan. Aún existen estilos antiguos de scrollbar con tonos
+     ajenos a la paleta, por lo que no se afirma una limpieza absoluta de todo
+     el CSS del repositorio.
+
+  5) Si se van a usar administración y datos reales, validar configuración de
+     Supabase, permisos y funcionamiento de esas rutas por separado.
+
+  6) Antes de publicar, hacer una revisión final de dispositivos, idiomas,
+     enlaces, accesibilidad y metadatos con el contenido definitivo.
+
+  7) Confirmar el despliegue y el dominio de producción. En esta etapa se ha
+     trabajado y revisado el proyecto local; no se documenta un despliegue nuevo.
+
+Referencia de desarrollo utilizada: http://localhost:5173/.
+Ese enlace requiere que el servidor local esté activo. El comando habitual es
+npm run dev, con las variables de entorno necesarias configuradas.
+
+
+17. ARCHIVOS PRINCIPALES PARA CONTINUAR
+-------------------------------------
+
+  src/App.jsx                         Orden de secciones y rutas.
+  src/Pages/WelcomeScreen.jsx          Estructura de bienvenida y finalización.
+  src/Pages/WelcomeScreen.css          Tiempos, colores y destello de la estrella.
+  src/Pages/Home.jsx                   Logo, laptop, video y metadatos principales.
+  src/Pages/Website.jsx                Soluciones, videos, planes y precios POS.
+  src/Pages/About.jsx                  Equipo, presentación y métricas.
+  src/Pages/Contact.jsx                Mensajes y vías de contacto.
+  src/components/Navbar.jsx           Navegación y menú móvil.
+  src/components/Footer.jsx           Pie de página.
+  src/components/MotionPrimitives.jsx  Interacciones reutilizables.
+  src/components/LanguageSwitcher.jsx  Cambio de idioma.
+  src/components/SocialLinks.jsx       Enlaces sociales de Contacto.
+  src/utils/contact.js                 Correo y WhatsApp centralizados.
+  src/utils/sectionMotion.js           Configuración de entrada de secciones.
+  src/i18n/locales/es.json             Textos en español.
+  src/i18n/locales/en.json             Textos en inglés.
+  tailwind.config.js                  Paleta y tipografías.
+  index.html                          Configuración base y fuentes.
+  src/index.css                       Estilos globales.
+  public/                             Logos, fotos y videos.
+
+Fin del informe.

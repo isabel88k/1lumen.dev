@@ -1,13 +1,11 @@
-import React, { useEffect, useState, useCallback } from "react";
-import { supabase } from "../supabase";
-import CardProject from "../components/CardProject";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { MagneticButton, RevealText, SpotlightCard } from "../components/MotionPrimitives";
+import { useSectionReveal } from "../utils/sectionMotion";
 import {
-  Monitor,
-  Globe,
-  Zap,
-  Smartphone,
+  ChartNoAxesCombined,
+  Package,
+  Wallet,
   ArrowRight,
   Check,
   Store,
@@ -17,177 +15,68 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+const SOLUTION_VIDEOS = {
+  catalogs: {
+    example: "/Animation2-1.mp4",
+    walkthrough: "/Animation2-1.mp4",
+  },
+  reservations: {
+    example: "/Animation2-1.mp4",
+    walkthrough: "/Animation2-1.mp4",
+  },
+};
 
+const POS_PILLARS = [
+  { key: "sales", icon: Wallet },
+  { key: "inventory", icon: Package },
+  { key: "reports", icon: ChartNoAxesCombined },
+];
 
-
-/* ------------------------------------------------------------------ */
-/*  Lumen POS - Planes de Servicio                                    */
-/* ------------------------------------------------------------------ */
 const POS_BILLING_PERIODS = [
-  { key: "monthly", labelKey: "website.pos.billing.monthly", discountKey: null },
-{ key: "quarterly", labelKey: "website.pos.billing.quarterly", discountKey: "website.pos.billing.save15" },
-{ key: "annual", labelKey: "website.pos.billing.annual", discountKey: "website.pos.billing.save25" },
+  { key: "monthly", billedKey: "billedMonthly" },
+  { key: "quarterly", billedKey: "billedQuarterly", discountKey: "save15" },
+  { key: "annual", billedKey: "billedAnnually", discountKey: "save25" },
 ];
 
 const LUMEN_POS_PLANS = [
   {
     id: "standard",
     name: "Standard",
-    descKey: "website.pos.plans.standard.desc",
     icon: Store,
-    featureKeys: [
-      "website.pos.plans.standard.f1",
-      "website.pos.plans.standard.f2",
-      "website.pos.plans.standard.f3",
-      "website.pos.plans.standard.f4",
-    ],
     pricing: { monthly: 99, quarterly: 250, annual: 900 },
-    color: "slate",
   },
-{
-  id: "pro",
-  name: "Pro",
-  descKey: "website.pos.plans.pro.desc",
-  icon: TrendingUp,
-  featureKeys: [
-    "website.pos.plans.pro.f1",
-    "website.pos.plans.pro.f2",
-    "website.pos.plans.pro.f3",
-    "website.pos.plans.pro.f4",
-  ],
-  pricing: { monthly: 199, quarterly: 500, annual: 1800 },
-  highlighted: true,
-  color: "slate",
-},
-{
-  id: "enterprise",
-  name: "Enterprise",
-  descKey: "website.pos.plans.enterprise.desc",
-  icon: ShieldCheck,
-  featureKeys: [
-    "website.pos.plans.enterprise.f1",
-    "website.pos.plans.enterprise.f2",
-    "website.pos.plans.enterprise.f3",
-    "website.pos.plans.enterprise.f4",
-  ],
-  pricing: { monthly: 399, quarterly: 1000, annual: 3600 },
-  color: "indigo",
-},
+  {
+    id: "pro",
+    name: "Pro",
+    icon: TrendingUp,
+    pricing: { monthly: 199, quarterly: 500, annual: 1800 },
+    highlighted: true,
+  },
+  {
+    id: "enterprise",
+    name: "Enterprise",
+    icon: ShieldCheck,
+    pricing: { monthly: 399, quarterly: 1000, annual: 3600 },
+  },
 ];
 
-/* ------------------------------------------------------------------ */
-/*  Tipos de Desarrollo a la Medida                                    */
-/* ------------------------------------------------------------------ */
-const CUSTOM_SERVICES = [
-  {
-    icon: Monitor,
-    badgeKey: "website.custom.services.webSystems.badge",
-    titleKey: "website.custom.services.webSystems.title",
-    descKey: "website.custom.services.webSystems.desc",
-    highlightKeys: [
-      "website.custom.services.webSystems.h1",
-      "website.custom.services.webSystems.h2",
-      "website.custom.services.webSystems.h3",
-    ],
-  },
-{
-  icon: Smartphone,
-  badgeKey: "website.custom.services.mobile.badge",
-  titleKey: "website.custom.services.mobile.title",
-  descKey: "website.custom.services.mobile.desc",
-  highlightKeys: [
-    "website.custom.services.mobile.h1",
-    "website.custom.services.mobile.h2",
-    "website.custom.services.mobile.h3",
-  ],
-},
-{
-  icon: Globe,
-  badgeKey: "website.custom.services.platforms.badge",
-  titleKey: "website.custom.services.platforms.title",
-  descKey: "website.custom.services.platforms.desc",
-  highlightKeys: [
-    "website.custom.services.platforms.h1",
-    "website.custom.services.platforms.h2",
-    "website.custom.services.platforms.h3",
-  ],
-},
-{
-  icon: Zap,
-  badgeKey: "website.custom.services.integrations.badge",
-  titleKey: "website.custom.services.integrations.title",
-  descKey: "website.custom.services.integrations.desc",
-  highlightKeys: [
-    "website.custom.services.integrations.h1",
-    "website.custom.services.integrations.h2",
-    "website.custom.services.integrations.h3",
-  ],
-},
-];
+const PLAN_FEATURES = ["f1", "f2", "f3", "f4"];
+
+const BENEFIT_LIST = { visible: { transition: { staggerChildren: 0.1 } } };
+const BENEFIT = {
+  hidden: { opacity: 0, y: 10 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.32 } },
+};
+const BENEFIT_CHECK = {
+  hidden: { scale: 0.65 },
+  visible: { scale: 1, transition: { type: "spring", stiffness: 410, damping: 14 } },
+};
 
 export default function ProjectsPage() {
   const { t } = useTranslation();
-  const [projects, setProjects] = useState([]);
+  const { reveal } = useSectionReveal();
+  const reduceMotion = useReducedMotion();
   const [posBilling, setPosBilling] = useState("monthly");
-  const [showAllProjects, setShowAllProjects] = useState(false);
-
-  useEffect(() => {
-    AOS.init({ once: false });
-  }, []);
-
-  const fetchData = useCallback(async () => {
-    try {
-      const projectsResponse = await supabase
-      .from("projects")
-      .select("*")
-      .order("id", { ascending: false });
-
-      if (projectsResponse.error) throw projectsResponse.error;
-
-      const projectData = (projectsResponse.data || []).map((p) => ({
-        id: p.id,
-        Title: p.title,
-        Description: p.description,
-        Img: p.img,
-        Link: p.link,
-        Github: p.github,
-        TechStack: p.tech_stack || [],
-        Features: p.features || [],
-      }));
-
-      setProjects(projectData);
-      localStorage.setItem("projects", JSON.stringify(projectData));
-    } catch (error) {
-      console.error("Error fetching data from Supabase:", error.message);
-    }
-  }, []);
-
-  useEffect(() => {
-    const cachedProjects = localStorage.getItem("projects");
-    if (cachedProjects) {
-      try {
-        const raw = JSON.parse(cachedProjects);
-        if (Array.isArray(raw)) {
-          const normalized = raw.map((p) => ({
-            id: p.id,
-            Title: p.Title || p.title || "",
-            Description: p.Description || p.description || "",
-            Img: p.Img || p.img || "",
-            Link: p.Link || p.link || "",
-            Github: p.Github || p.github || "",
-            TechStack: p.TechStack || p.tech_stack || [],
-            Features: p.Features || p.features || [],
-          }));
-          setProjects(normalized);
-        }
-      } catch (e) {
-        console.error("Error reading cached projects:", e);
-      }
-    }
-    fetchData();
-  }, [fetchData]);
-
-  const displayedProjects = showAllProjects ? projects : projects.slice(0, 4);
 
   const handleGoToContact = (msg) => {
     // 1. Dispatch custom event so Contact.jsx pre-fills immediately
@@ -205,288 +94,225 @@ export default function ProjectsPage() {
       });
     }
 
-    // 3. Focus the name field so the user can immediately type their details
-    setTimeout(() => {
-      const nameInput = document.querySelector("input[name='name']");
-      if (nameInput) {
-        nameInput.focus({ preventScroll: true });
-      }
-    }, 500);
+    document.getElementById("contact-title")?.focus({ preventScroll: true });
   };
 
+  const billingPeriod = POS_BILLING_PERIODS.find(({ key }) => key === posBilling);
+
   return (
-    <div className="md:px-[10%] px-[5%] w-full pt-4 sm:pt-8 pb-16 bg-white overflow-hidden" id="Projects">
-
-    {/* ============================================================ */}
-    {/* ENCABEZADO DE LA SECCIÓN                                     */}
-    {/* ============================================================ */}
-    <div className="text-center pb-10 sm:pb-12" data-aos="fade-up">
-    <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
-    {t("website.title")}
-    </h2>
-    <p className="text-slate-500 max-w-2xl mx-auto text-base sm:text-lg mt-3">
-    {t("website.subtitle")}
-    </p>
-    </div>
-
-
-
-    {/* ============================================================ */}
-    {/* NUEVO BLOQUE: LUMEN POS                                      */}
-    {/* ============================================================ */}
-    <div className="mb-24">
-    <div className="text-center mb-10" data-aos="fade-up">
-    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 border border-slate-200 mb-4">
-    <span className="flex h-2 w-2 rounded-full bg-slate-900 animate-pulse"></span>
-    <span className="text-xs font-bold uppercase tracking-widest text-slate-900">
-    {t("website.pos.badge")}
-    </span>
-    </div>
-    <h3 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
-    {t("website.pos.title")}
-    </h3>
-    <p className="text-slate-500 text-base max-w-2xl mx-auto mt-4 leading-relaxed">
-    {t("website.pos.subtitle")}
-    </p>
-
-    {/* Toggle de Periodo de Pago POS — centrado */}
-    <div className="flex justify-center mt-6">
-    <div className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-md">
-    {POS_BILLING_PERIODS.map((p) => (
-      <button
-      key={p.key}
-      onClick={() => setPosBilling(p.key)}
-      className={`relative px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-all duration-300 ${
-        posBilling === p.key
-        ? "bg-slate-900 text-white shadow-lg"
-        : "text-slate-500 hover:text-slate-900 hover:bg-slate-50"
-      }`}
-      >
-      {t(p.labelKey)}
-      {p.discountKey && posBilling !== p.key && (
-        <span className="absolute -top-3 -right-2 bg-slate-900 text-white text-[10px] px-2 py-0.5 rounded-full font-bold shadow-sm">
-        {t(p.discountKey)}
-        </span>
-      )}
-      </button>
-    ))}
-    </div>
-    </div>
-    </div>
-
-    {/* Tarjetas de Precios (Lumen POS) */}
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
-    {LUMEN_POS_PLANS.map((plan) => {
-      const price = plan.pricing[posBilling];
-      const PlanIcon = plan.icon;
-
-      return (
-        <div
-        key={plan.id}
-        data-aos="fade-up"
-        className={`group relative rounded-3xl p-8 flex flex-col h-full transition-all duration-500 hover:-translate-y-2 ${
-          plan.highlighted
-          ? "bg-slate-900 text-white shadow-2xl shadow-slate-900/30 ring-1 ring-slate-700"
-          : "bg-white text-slate-900 shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 hover:shadow-2xl hover:ring-slate-300"
-        }`}
-        >
-        {/* Ribbon para plan destacado */}
-        {plan.highlighted && (
-          <div className="absolute -top-4 left-0 right-0 flex justify-center">
-          <div className="flex items-center gap-1 bg-white text-slate-900 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">
-          <Star className="w-3.5 h-3.5 fill-current" />
-          {t("website.pos.popular")}
-          </div>
-          </div>
-        )}
-
-        {/* Header de la Tarjeta */}
-        <div className="flex items-center gap-4 mb-6 mt-2">
-        <div className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-transform duration-300 group-hover:scale-110 ${
-          plan.highlighted
-          ? "bg-white/10 text-white ring-1 ring-white/20"
-          : "bg-slate-100 text-slate-700 ring-1 ring-slate-200"
-        }`}>
-        <PlanIcon className="h-6 w-6" />
-        </div>
-        <div>
-        <h4 className="text-2xl font-bold">{plan.name}</h4>
-        </div>
-        </div>
-
-        <p className={`text-sm leading-relaxed mb-8 ${plan.highlighted ? "text-slate-300" : "text-slate-500"}`}>
-        {t(plan.descKey)}
+    <section id="Projects" className="w-full overflow-hidden px-[5%] pb-16 pt-16 text-lumen-dark sm:pt-24 lg:px-[10%]">
+      <header className="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
+        <RevealText className="font-display text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+          {t("website.title")}
+        </RevealText>
+        <p className="mt-4 text-base leading-relaxed text-lumen-dark/75 sm:text-lg">
+          {t("website.subtitle")}
         </p>
+      </header>
 
-        {/* Precio */}
-        <div className="mb-8">
-        <div className="flex items-baseline gap-2">
-        <span className="text-sm font-semibold text-slate-400">Bs</span>
-        <span className={`text-5xl font-extrabold tracking-tight ${plan.highlighted ? "text-white" : "text-slate-900"}`}>
-        {price.toLocaleString()}
-        </span>
-        </div>
-        <div className={`mt-2 text-sm font-medium ${plan.highlighted ? "text-slate-400" : "text-slate-500"}`}>
-        {posBilling === "monthly"
-          ? t("website.pos.billing.billedMonthly")
-          : posBilling === "quarterly"
-          ? t("website.pos.billing.billedQuarterly")
-          : t("website.pos.billing.billedAnnually")}
-          </div>
-          </div>
+      <div className="mx-auto max-w-7xl divide-y divide-lumen-ice border-y border-lumen-ice">
+        {Object.entries(SOLUTION_VIDEOS).map(([solution, videos]) => {
+          const copy = `website.solutions.${solution}`;
+          const videosOnRight = solution === "reservations";
 
-          {/* Separador */}
-          <div className={`h-px w-full mb-8 ${plan.highlighted ? "bg-slate-700" : "bg-slate-200"}`} />
+          return (
+            <article key={solution} className="grid grid-cols-1 items-center gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-12">
+              <motion.div {...reveal} className={`min-w-0 lg:col-span-6 ${videosOnRight ? "lg:order-1 lg:pr-8" : "lg:order-2 lg:pl-8"}`}>
+                <span className="inline-block rounded-full bg-lumen-ice/40 px-3.5 py-1.5 text-xs font-semibold leading-snug">
+                  {t(`${copy}.badge`)}
+                </span>
+                <RevealText as="h3" className="font-display mt-4 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+                  {t(`${copy}.title`)}
+                </RevealText>
+                <p className="mt-4 max-w-xl leading-relaxed text-lumen-dark/75">
+                  {t(`${copy}.description`)}
+                </p>
+                <motion.ul
+                  className="mt-6 space-y-3"
+                  variants={BENEFIT_LIST}
+                  initial={reduceMotion ? false : "hidden"}
+                  whileInView="visible"
+                  viewport={{ once: true, amount: 0.25 }}
+                >
+                  {t(`${copy}.benefits`, { returnObjects: true }).map((benefit) => (
+                    <motion.li key={benefit} variants={reduceMotion ? undefined : BENEFIT} className="flex items-start gap-3 text-sm font-medium leading-relaxed sm:text-base">
+                      <motion.span variants={reduceMotion ? undefined : BENEFIT_CHECK} className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-lumen-lime">
+                        <Check aria-hidden="true" className="size-3.5" strokeWidth={2.5} />
+                      </motion.span>
+                      {benefit}
+                    </motion.li>
+                  ))}
+                </motion.ul>
+                <button
+                  type="button"
+                  onClick={() => handleGoToContact(t(`${copy}.contactMsg`))}
+                  className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-xl bg-lumen-dark px-5 py-3 text-left text-sm font-bold text-lumen-snow shadow-lumen-dark/20 transition-[transform,box-shadow] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lumen-dark motion-safe:hover:-translate-y-0.5"
+                >
+                  {t(`${copy}.cta`)}
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-lumen-lime" />
+                </button>
+              </motion.div>
 
-          {/* Lista de Features */}
-          <ul className="space-y-4 mb-10 flex-1">
-          {plan.featureKeys.map((featureKey, i) => (
-            <li key={i} className="flex items-start gap-3 text-sm">
-            <div className={`flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center mt-0.5 ${
-              plan.highlighted ? "bg-white/10 text-white" : "bg-slate-100 text-slate-900"
-            }`}>
-            <Check className="w-3.5 h-3.5" />
-            </div>
-            <span className={`font-medium ${plan.highlighted ? "text-slate-200" : "text-slate-700"}`}>
-            {t(featureKey)}
-            </span>
+              <div className={`mx-auto grid w-full max-w-[28rem] min-w-0 grid-cols-2 items-end gap-4 lg:col-span-6 ${videosOnRight ? "lg:order-2" : "lg:order-1"}`}>
+                {Object.entries(videos).map(([slot, src]) => (
+                  <figure key={slot} className="min-w-0">
+                    <figcaption className="mb-2 text-center text-xs font-semibold text-lumen-dark/75 sm:text-sm">
+                      {t(`website.solutions.videoLabels.${slot}`)}
+                    </figcaption>
+                    <div className="aspect-[9/16] overflow-hidden rounded-2xl border border-lumen-ice bg-lumen-dark shadow-sm shadow-lumen-dark/10">
+                      <video src={src} autoPlay muted loop playsInline className="block size-full object-cover" />
+                    </div>
+                  </figure>
+                ))}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <section className="mx-auto mt-16 max-w-7xl sm:mt-24">
+        <header className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-lumen-ice bg-lumen-ice/40 px-4 py-1.5 text-xs font-bold">
+            <span aria-hidden="true" className="size-2 rounded-full bg-lumen-lime ring-1 ring-lumen-dark" />
+            {t("website.pos.badge")}
+          </span>
+          <RevealText as="h3" className="font-display mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            {t("website.pos.title")}
+          </RevealText>
+          <p className="mt-4 leading-relaxed text-lumen-dark/75">
+            {t("website.pos.subtitle")}
+          </p>
+        </header>
+
+        <motion.ul {...reveal} className="mx-auto mt-8 grid max-w-5xl gap-3 sm:grid-cols-3">
+          {POS_PILLARS.map(({ key, icon: Icon }) => (
+            <li key={key} className="flex items-start gap-3 rounded-2xl border border-lumen-ice bg-lumen-snow p-4">
+              <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-lumen-ice/40">
+                <Icon aria-hidden="true" className="size-4" />
+              </span>
+              <div>
+                <h4 className="text-sm font-bold">{t(`website.pos.pillars.${key}.title`)}</h4>
+                <p className="mt-1 text-sm leading-snug text-lumen-dark/75">
+                  {t(`website.pos.pillars.${key}.description`)}
+                </p>
+              </div>
             </li>
           ))}
-          </ul>
+        </motion.ul>
 
-          {/* CTA — Reservar prueba gratuita */}
-          <button
-          type="button"
-          onClick={() => handleGoToContact(t("website.pos.contactMsg"))}
-          className={`mt-auto w-full py-4 rounded-2xl font-bold text-sm transition-all duration-300 shadow-md cursor-pointer ${
-            plan.highlighted
-            ? "bg-white text-slate-900 hover:bg-slate-100 hover:shadow-lg"
-            : "bg-slate-900 text-white hover:bg-slate-800 hover:shadow-slate-900/25"
-          }`}
-          >
-          {t("website.pos.cta")}
-          </button>
+        <div className="mb-10 mt-8 flex justify-center">
+          <div role="group" aria-label={t("website.pos.billing.label")} className="relative isolate grid max-w-full grid-cols-3 gap-1 rounded-2xl border border-lumen-ice bg-lumen-snow p-1">
+            {POS_BILLING_PERIODS.map(({ key, discountKey }) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={posBilling === key}
+                onClick={() => setPosBilling(key)}
+                className="relative flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-semibold transition-colors hover:bg-lumen-ice/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark aria-pressed:text-lumen-snow sm:px-5 sm:text-sm"
+              >
+                {posBilling === key && (
+                  <motion.div
+                    layoutId={reduceMotion ? undefined : "posBillingActivePill"}
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-lumen-dark"
+                  />
+                )}
+                {t(`website.pos.billing.${key}`)}
+                {discountKey && (
+                  <span className="rounded-full bg-lumen-lime px-1.5 py-0.5 text-center text-[10px] leading-tight text-lumen-dark">
+                    {t(`website.pos.billing.${discountKey}`)}
+                  </span>
+                )}
+              </button>
+            ))}
           </div>
-      );
-    })}
-    </div>
-    </div>
-
-    {/* ============================================================ */}
-    {/* BLOQUE 2: DESARROLLO A LA MEDIDA                             */}
-    {/* ============================================================ */}
-    <div className="mb-24 rounded-3xl bg-slate-50 border border-slate-200 p-8 sm:p-12" data-aos="fade-up">
-    <div className="text-center max-w-2xl mx-auto mb-12">
-    <span className="text-xs font-bold uppercase tracking-widest text-slate-900 bg-slate-200/80 px-3.5 py-1.5 rounded-full inline-block mb-3">
-    {t("website.custom.badge")}
-    </span>
-    <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-    {t("website.custom.title")}
-    </h3>
-    <p className="text-slate-500 text-sm sm:text-base max-w-2xl mx-auto mt-3 leading-relaxed">
-    {t("website.custom.subtitle")}
-    </p>
-    </div>
-
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-    {CUSTOM_SERVICES.map((service, index) => {
-      const Icon = service.icon;
-      return (
-        <div
-        key={index}
-        className="group relative bg-white p-6 sm:p-7 rounded-3xl border border-slate-200 shadow-sm flex flex-col justify-between hover:bg-slate-900 hover:border-slate-900 transition-all duration-500 overflow-hidden"
-        >
-        {/* Decorative background element on hover */}
-        <div className="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-        <div className="relative z-10">
-        {/* Header: icono y badge en columna para que no se apreten ni se solapen */}
-        <div className="flex flex-col items-start gap-3 mb-6">
-        <div className="p-3 bg-slate-100 text-slate-900 rounded-2xl group-hover:bg-white transition-colors duration-500">
-        <Icon className="w-6 h-6" />
-        </div>
-        <span className="text-[10px] font-bold uppercase tracking-widest text-slate-500 bg-slate-50 px-3 py-1.5 rounded-full border border-slate-100 group-hover:bg-white/10 group-hover:text-slate-300 group-hover:border-white/10 transition-colors duration-500 break-words">
-        {t(service.badgeKey)}
-        </span>
         </div>
 
-        <h4 className="font-extrabold text-slate-900 text-lg sm:text-xl mb-3 leading-snug group-hover:text-white transition-colors duration-500">
-        {t(service.titleKey)}
-        </h4>
-        <p className="text-slate-500 text-sm leading-relaxed mb-8 group-hover:text-slate-300 transition-colors duration-500">
-        {t(service.descKey)}
-        </p>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-5 xl:gap-8">
+          {LUMEN_POS_PLANS.map(({ id, name, icon: PlanIcon, pricing, highlighted }) => {
+            const copy = `website.pos.plans.${id}`;
+
+            return (
+              <SpotlightCard
+                key={id}
+                className={`group flex min-w-0 flex-col rounded-3xl border p-6 transition-shadow sm:p-8 lg:p-6 xl:p-8 ${
+                  highlighted
+                    ? "border-lumen-dark bg-lumen-dark text-lumen-snow shadow-xl shadow-lumen-dark/25"
+                    : "border-lumen-ice bg-lumen-snow shadow-lg shadow-lumen-dark/5 hover:shadow-lumen-dark/10"
+                }`}
+              >
+                {highlighted && (
+                  <div className="absolute inset-x-0 -top-3 flex justify-center">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-lumen-lime px-3 py-1 text-xs font-bold text-lumen-dark">
+                      <Star aria-hidden="true" className="size-3.5 fill-current" />
+                      {t("website.pos.popular")}
+                    </span>
+                  </div>
+                )}
+
+                <div className="mb-6 mt-2 flex items-center gap-3">
+                  <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${highlighted ? "bg-lumen-ice/15" : "bg-lumen-ice/40"}`}>
+                    <PlanIcon aria-hidden="true" className="size-6" />
+                  </span>
+                  <h4 className="text-2xl font-bold">{name}</h4>
+                </div>
+
+                <p className="mb-8 text-sm leading-relaxed opacity-80">{t(`${copy}.desc`)}</p>
+
+                <div className="mb-8">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-sm font-semibold opacity-80">Bs</span>
+                    <span className="inline-grid min-h-[1.12em] overflow-hidden text-5xl font-extrabold tabular-nums tracking-tight">
+                      <AnimatePresence initial={false} mode="wait">
+                        <motion.span
+                          key={`${id}-${posBilling}`}
+                          initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={reduceMotion ? undefined : { opacity: 0, y: -14 }}
+                          transition={{ duration: reduceMotion ? 0 : 0.22 }}
+                        >
+                          {pricing[posBilling].toLocaleString()}
+                        </motion.span>
+                      </AnimatePresence>
+                    </span>
+                  </div>
+                  <p className="mt-2 text-sm font-medium opacity-80">
+                    {t(`website.pos.billing.${billingPeriod.billedKey}`)}
+                  </p>
+                </div>
+
+                <div className={`mb-8 h-px w-full ${highlighted ? "bg-lumen-ice/30" : "bg-lumen-ice"}`} />
+
+                <ul className="mb-10 flex-1 space-y-4">
+                  {PLAN_FEATURES.map((feature) => (
+                    <li key={feature} className="flex items-start gap-3 text-sm font-medium">
+                      <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${highlighted ? "bg-lumen-ice/15" : "bg-lumen-ice/40"}`}>
+                        <Check aria-hidden="true" className="size-3.5" />
+                      </span>
+                      {t(`${copy}.${feature}`)}
+                    </li>
+                  ))}
+                </ul>
+
+                <MagneticButton className="mt-auto">
+                  <button
+                    type="button"
+                    onClick={() => handleGoToContact(t("website.pos.contactMsg"))}
+                    className={`w-full rounded-2xl px-3 py-4 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${
+                      highlighted
+                        ? "bg-lumen-lime text-lumen-dark hover:bg-lumen-ice focus-visible:outline-lumen-lime"
+                        : "bg-lumen-dark text-lumen-snow hover:bg-lumen-dark/85 focus-visible:outline-lumen-dark"
+                    }`}
+                  >
+                    {t("website.pos.cta")}
+                  </button>
+                </MagneticButton>
+              </SpotlightCard>
+            );
+          })}
         </div>
+      </section>
 
-        <div className="relative z-10 pt-5 border-t border-slate-100 group-hover:border-slate-800 transition-colors duration-500 space-y-3">
-        {service.highlightKeys.map((itemKey, idx) => (
-          <div key={idx} className="flex items-start gap-3 text-sm text-slate-700 font-medium group-hover:text-slate-200 transition-colors duration-500">
-          <div className="w-5 h-5 rounded-full bg-slate-100 group-hover:bg-slate-800 flex items-center justify-center shrink-0 mt-0.5 transition-colors duration-500">
-          <Check className="w-3 h-3 text-slate-900 group-hover:text-white transition-colors duration-500" strokeWidth={3} />
-          </div>
-          <span className="leading-relaxed">{t(itemKey)}</span>
-          </div>
-        ))}
-        </div>
-        </div>
-      );
-    })}
-    </div>
-
-    <div className="text-center mt-12">
-    <button
-    type="button"
-    onClick={() => handleGoToContact(t("website.custom.contactMsg"))}
-    className="inline-flex items-center gap-2 bg-slate-900 text-white px-8 py-3.5 rounded-full font-bold text-sm hover:bg-slate-800 transition-all duration-300 shadow-lg shadow-slate-900/20 hover:scale-105 active:scale-95 cursor-pointer"
-    >
-    {t("website.custom.cta")}
-    <ArrowRight className="w-4 h-4" />
-    </button>
-    </div>
-    </div>
-
-    {/* ============================================================ */}
-    {/* BLOQUE 3: CASOS DE ÉXITO Y TRABAJOS REALIZADOS (PROYECTOS)   */}
-    {/* ============================================================ */}
-    <div>
-    <div className="text-center mb-12" data-aos="fade-up">
-    <span className="text-xs font-bold uppercase tracking-widest text-slate-900 bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-full inline-block mb-3">
-    {t("website.showcase.badge")}
-    </span>
-    <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-    {t("website.showcase.title")}
-    </h3>
-    <p className="text-slate-500 text-sm sm:text-base max-w-xl mx-auto mt-3 leading-relaxed">
-    {t("website.showcase.subtitle")}
-    </p>
-    </div>
-
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-8">
-    {displayedProjects.map((project, index) => (
-      <div key={project.id || index} data-aos="fade-up">
-      <CardProject
-      Img={project.Img}
-      Title={project.Title}
-      Description={project.Description}
-      TechStack={project.TechStack}
-      id={project.id}
-      />
-      </div>
-    ))}
-    </div>
-
-    {projects.length > 4 && (
-      <div className="mt-12 text-center">
-      <button
-      onClick={() => setShowAllProjects(!showAllProjects)}
-      className="px-8 py-3.5 bg-white border border-slate-300 text-slate-900 hover:bg-slate-900 hover:text-white rounded-full text-sm font-semibold shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer"
-      >
-      {showAllProjects ? t("website.seeLess") : t("website.seeMore")}
-      </button>
-      </div>
-    )}
-    </div>
-
-    </div>
+    </section>
   );
 }

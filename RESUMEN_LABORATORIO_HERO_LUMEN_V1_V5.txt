@@ -1,0 +1,164 @@
+LABORATORIO HERO DE LUMEN
+Resumen del trabajo realizado en el chat · 22 de noviembre de 2026
+
+1. Qué construimos
+
+Creamos un laboratorio para comparar cinco formas de animar la laptop de LUMEN antes de
+decidir si alguna pasa a la portada del portafolio. El laboratorio vive en /lab-hero, no
+tiene enlaces en el Navbar ni en el Footer y se puede probar sin cambiar Home.jsx ni
+WelcomeScreen.jsx.
+
+Al principio, /lab-hero alojaba una sola prueba con video. Después la convertimos en un
+catálogo con direcciones fijas. /lab-hero redirige a /lab-hero/v1 y cada versión tiene
+su propia dirección desde /lab-hero/v1 hasta /lab-hero/v5. La barra inferior permite
+saltar entre las cinco y conserva los controles de la versión que está abierta. Todas
+tienen el selector de encabezado «Eslogan delgado» o «Logo LUMEN» y dos secciones de
+muestra debajo para probar la salida del Hero.
+
+El router principal registra las rutas en src/App.jsx. El contenedor compartido es
+src/Pages/HeroLab.jsx y la lista de versiones está en src/Pages/hero-lab/registry.js. Al
+entrar en el laboratorio, HeroLab aplica temporalmente scroll-behavior: auto y
+overflow-x: clip en html y body para que los estilos globales no interfieran con GSAP.
+Al salir, restaura los valores originales. También ajustamos el contenedor del catálogo
+para que React y GSAP desmonten el Hero fijado al cambiar de variante.
+
+2. V1 · Laptop Apple + Scroll
+   http://localhost:5173/lab-hero/v1
+   Archivo: src/Pages/hero-lab/DesignV1.jsx
+
+Es la prueba con video. Usa /hero-laptop-v1.mp4 y /hero-laptop-v1-poster.webp. Si el
+video de V1 no está disponible, usa el MP4 y el póster originales. La laptop aparece
+centrada sobre blanco y el video usa mezcla multiply para integrar su fondo.
+
+En el modo de scroll, GSAP ScrollTrigger fija el Hero durante aproximadamente 220% de la
+altura de la ventana y el código ajusta el tiempo del video según el desplazamiento. Se
+puede probar un ciclo completo o 1,5 ciclos. El modo automático reproduce el video en
+bucle y lo pausa fuera de pantalla. También se contempló el desbloqueo de la
+reproducción con un gesto en navegadores móviles.
+
+Comprobamos la redirección, el avance y el retroceso del video, la pausa del loop y el
+uso del MP4 original al simular que faltaba el archivo de V1. Es la versión de
+referencia para evaluar cuánto cuesta buscar cuadros dentro de un video.
+
+3. V2 · Canvas Fluido Apple
+   http://localhost:5173/lab-hero/v2
+   Archivo: src/Pages/hero-lab/DesignV2.jsx
+
+Reemplaza el video por 120 imágenes WebP dibujadas en un canvas. Usa
+public/hero-frames/desktop/ a partir de 768 px y public/hero-frames/mobile/ por debajo.
+Pinta la primera imagen en cuanto se decodifica, precarga las restantes en segundo plano
+y oculta el indicador cuando termina. Si falta el cuadro 120, puede cerrar la carga con
+119.
+
+GSAP fija el Hero y suaviza el scroll con scrub: 0.6. El canvas redibuja cuando cambia
+el cuadro mostrado y ajusta su resolución al tamaño de pantalla con un límite de
+densidad de 2. Admite 1 o 1,5 ciclos y un modo automático a 15 fps que se pausa fuera de
+pantalla. Al cambiar de versión, cancela la precarga pendiente, libera las referencias
+de las imágenes y revierte el pin.
+
+Comprobamos la selección de cuadros en escritorio y móvil, los cambios de cuadro con el
+scroll, el selector de ciclos y la recuperación al faltar el último archivo. V2
+reproduce imágenes ya renderizadas mediante canvas.
+
+4. V3 · Three.js 3D Real
+   http://localhost:5173/lab-hero/v3
+   Archivos: src/Pages/hero-lab/DesignV3.jsx, macbookScene.js y macbookScreen.js
+
+Renderiza en tiempo real public/models/macbook.glb con Three.js y GLTFLoader. Three.js y
+los módulos de escena se cargan al abrir V3. La escena usa RoomEnvironment y PMREM para
+los reflejos, tone mapping ACES, luz principal, recorte frío y una sombra de contacto
+suave. Identificamos la malla de la pantalla y verificamos la orientación de sus UV.
+Sobre esa malla se dibuja una CanvasTexture de 1024 × 640 en móvil o 2048 × 1280 en
+escritorio.
+
+En «Scroll 3D (GSAP + Parallax)», el scroll controla un giro de 360°, con flotación e
+inclinación ligera. LUMEN cambia a «Tu espacio de trabajo» cuando la laptop da la
+espalda. En «Interactivo Libre (Arrastrar)» se puede girar con ratón, dedo o flechas del
+teclado. El botón «Girar y cambiar pantalla» intercambia el contenido durante una vuelta
+completa.
+
+En móvil se limita el render a unos 30 fps y la densidad de píxel a 1,5; en escritorio
+el límite de densidad es 2. El render se pausa cuando el Hero sale de vista o la pestaña
+queda oculta. Si WebGL falla, aparece un póster estático. Al desmontar se liberan las
+geometrías, los materiales, las texturas y el contexto de render.
+
+Comprobamos el giro, el arrastre, el cambio al dashboard, la pausa del render y el
+póster con WebGL desactivado. Es la versión que permite explorar el modelo 3D en tiempo
+real.
+
+5. V4 · CSS 3D + Pantalla Real
+   http://localhost:5173/lab-hero/v4
+   Archivos: src/Pages/hero-lab/DesignV4.jsx y DesignV4.module.css
+
+La laptop se construye con CSS 3D y SVG. Tiene tapa y base separadas, bisagra, marco
+metálico, teclado, trackpad, notch, reflejo de vidrio y una estrella LUMEN en la parte
+trasera. El efecto usa transformaciones y opacidad para animar las piezas.
+
+En «Apertura 3D», el scroll levanta la tapa desde una posición casi cerrada. Se enciende
+el logo y luego aparece el dashboard. En «Zoom Inmersivo», la laptop empieza abierta,
+con flotación y una inclinación leve que responde al cursor en escritorio. Al hacer
+scroll se acerca y revela la interfaz. Ambos modos usan ScrollTrigger con scrub: 0.6 y
+un recorrido aproximado de dos alturas de ventana.
+
+El dashboard es una interfaz React con datos de muestra. Las pestañas Resumen, Proyectos
+y Métricas cambian las tarjetas y el gráfico con clic, toque o teclado. El diseño móvil
+muestra menos tarjetas y prioriza números grandes. Verificamos ambos recorridos, las
+pestañas y el encuadre a 320 y 390 px. Es la versión cuya pantalla tiene controles
+interactivos reales dentro de la laptop.
+
+6. V5 · Blender Estudio + Canvas
+   http://localhost:5173/lab-hero/v5
+   Archivo: src/Pages/hero-lab/DesignV5.jsx
+
+V5 replica la implementación de canvas de V2 en un componente separado. Conserva la
+precarga, el scroll con GSAP, los controles de 1 o 1,5 ciclos, el loop a 15 fps y los
+encabezados Eslogan/Logo. Lee los cuadros de Blender de public/hero-frames-v5/desktop/ o
+public/hero-frames-v5/mobile/, según corresponda. Verificamos en el navegador que carga
+120 archivos del directorio correcto en cada tamaño y que la barra permite navegar entre
+V1, V2, V3, V4 y V5.
+
+Cómo se generaron los cuadros:
+  - Trabajamos con el modelo ~/lumen-render/macbook.glb. Los scripts, texturas, pruebas
+    y PNG intermedios quedaron en ~/lumen-render/blender-v5/.
+  - Creamos screen-lumen.png y screen-dashboard.png, ambos de 2048 × 1280. En Blender se
+    aplicaron como textura emisiva a la pantalla con un recubrimiento leve de cristal.
+    La escena usa aluminio cepillado y tres luces de área: principal neutra cálida,
+    relleno y recorte frío.
+  - Usamos Blender 4.0.2. EEVEE con AgX renderizó la laptop y su desenfoque de
+    movimiento a 1280 × 720. Cycles en CPU, con 24 muestras y OpenImageDenoise, calculó
+    por separado la sombra física con Shadow Catcher. FFmpeg compuso ambos pases sobre
+    blanco puro. Se eligió el flujo combinado después de medir que renderizar todo en
+    Cycles era mucho más lento en esa laptop.
+  - Probamos tres posiciones de la secuencia final: cuadro 0 de frente con LUMEN, cuadro
+    30 de espaldas y cuadro 60 de frente con el dashboard. Los dos pases tardaron 9,60
+    s, 3,17 s y 2,89 s, respectivamente. La primera medida incluye la inicialización de
+    los motores.
+  - La secuencia abre con LUMEN, gira y cambia al dashboard cerca del cuadro 30. En el
+    segundo giro vuelve a LUMEN cerca del cuadro 96. La flotación y el balanceo tienen
+    un período de 120 cuadros y se comprobó la continuidad entre los cuadros 119 y 0.
+  - El render completo de los dos pases tardó 5 min 25 s. El loop dura 8 segundos a 15
+    fps. FFmpeg exportó 120 WebP por carpeta, numerados de frame_001.webp a
+    frame_120.webp. Desktop pesa 1,831 MB (1280 × 720, calidad 84) y Mobile 0,667 MB
+    (640 × 360, calidad 80). Verificamos que el perímetro de los 240 WebP decodificados
+    sea #FFFFFF.
+  - El script de escena es ~/lumen-render/blender-v5/render_blender.py. Las tres pruebas
+    se pueden ver juntas en ~/lumen-render/blender-v5/tests/review/contact-sheet.png.
+
+7. Cómo abrir el laboratorio y qué comparar
+
+Desde la carpeta del portafolio, ejecuta npm run dev -- --port 5173 y abre
+http://localhost:5173/lab-hero. Usa los botones V1 a V5 de la barra inferior para
+cambiar de versión. En el modo de scroll, desplázate hasta que el Hero se despegue y
+aparezcan las secciones de muestra. Para comparar iluminación y encuadre, resulta útil
+alternar V2, V3 y V5 en distintos anchos de ventana.
+
+Cada versión sirve para una prueba distinta. V1 es la referencia con video. V2 y V5
+comparten la reproducción por cuadros, así que son una buena comparación visual entre
+secuencias. V3 ofrece rotación y perspectiva en tiempo real. V4 permite interactuar con
+la interfaz del Hero. V5 usa iluminación y sombra calculadas en Blender y muestra el
+resultado con canvas.
+
+Pasaron la compilación de producción y las comprobaciones de ESLint de los archivos
+editados. Las pruebas de ancho móvil se hicieron en el navegador. Queda por medir el
+rendimiento en celulares físicos de gama baja antes de elegir una versión para la
+portada.

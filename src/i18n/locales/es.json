@@ -3,19 +3,16 @@
     "home": "Inicio",
     "about": "Nosotros",
     "projects": "Soluciones",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "switchLanguage": "Cambiar a inglés"
   },
   "home": {
-    "role1": "El Futuro Digital de tu",
-    "role2": "Empresa",
-    "words": [
-      "Rendimiento",
-      "Innovación",
-      "Utilidad"
-    ],
-    "description": "Modernizamos la operación de tu negocio. Desarrollamos software a medida para automatizar tareas clave, simplificar tu día a día e impulsar tu crecimiento.",
-    "projects": "Ver Soluciones",
-    "contact": "Consultas",
+    "headline": "Iluminando el camino digital de tu empresa",
+    "description": "Desarrollamos software a medida, plataformas web, catálogos y sistemas digitales para impulsar negocios modernos.",
+    "projects": "Explorar Soluciones",
+    "contact": "Iniciar Proyecto",
     "capabilitiesTitle": "Lo que hacemos por tu negocio",
     "capabilitiesSubtitle": "Tecnología pensada para hacer tu operación más simple, rápida y rentable.",
     "capabilities": {
@@ -37,8 +34,8 @@
   },
   "about": {
     "title": "Sobre Nosotros",
-    "heroTitle": "Diseñamos software que simplifica y acelera tu empresa.",
-    "description": "En Lumen convertimos la complejidad operativa en plataformas digitales simples, ágiles y eficientes. Analizamos las necesidades reales de tu negocio para construir herramientas a la medida que automaticen procesos y respalden tu crecimiento.",
+    "heroTitle": "Construimos tecnología que impulsa negocios reales.",
+    "description": "Somos un estudio de software y desarrollo web. Diseñamos sistemas a medida, plataformas web y herramientas que simplifican la operación de tu negocio, automatizan tareas y te ayudan a crecer.",
     "promiseTitle": "Compromiso de Calidad",
     "quote": "Entregamos software confiable, mantenible y diseñado específicamente para tus metas de negocio.",
     "teamTitle": "Equipo Fundador",
@@ -53,24 +50,53 @@
       }
     },
     "stats": {
-      "projects": "Sistemas Entregados",
-      "projectsDesc": "Soluciones activas impactando negocios",
-      "certificates": "Garantía de Calidad",
-      "certificatesDesc": "Estándares y mejores prácticas",
-      "experience": "Años de Experiencia",
-      "experienceDesc": "Creando tecnología útil y confiable"
+      "projects": "Sistemas entregados",
+      "projectsDesc": "Soluciones en uso en negocios reales.",
+      "certificates": "Garantía de calidad",
+      "certificatesDesc": "Revisamos cada entrega antes de ponerla en marcha.",
+      "experience": "Años de experiencia",
+      "experienceDesc": "Desarrollando software y plataformas web."
     }
   },
   "website": {
     "title": "Soluciones & Productos",
-    "subtitle": "Desde software listo para desplegar hasta plataformas construidas 100% a la medida.",
-    "seeMore": "Ver más proyectos",
-    "seeLess": "Ver menos",
+    "subtitle": "Ayudamos a empresas y negocios a digitalizar sus ventas, reservas y operaciones con herramientas pensadas para su día a día.",
+    "solutions": {
+      "videoLabels": {
+        "example": "Ejemplo visual",
+        "walkthrough": "Cómo funciona"
+      },
+      "catalogs": {
+        "badge": "Ideal para tiendas, comercios y marcas",
+        "title": "Presencia Web & Catálogos con Pedidos",
+        "description": "Muestra tus productos las 24 horas en un catálogo que funciona en el celular. Tus clientes eligen qué comprar y tú recibes el pedido organizado directamente por WhatsApp o en un panel web.",
+        "benefits": [
+          "Catálogo con fotos, precios y categorías",
+          "Pedidos con productos y cantidades en un solo lugar",
+          "Comparte tu catálogo con un enlace o código QR"
+        ],
+        "cta": "Quiero un catálogo con pedidos",
+        "contactMsg": "¡Hola! Me interesa crear un sitio web con un catálogo de productos y recibir pedidos por WhatsApp o desde un panel web."
+      },
+      "reservations": {
+        "badge": "Ideal para restaurantes, cafeterías, clínicas y servicios",
+        "title": "Menús Digitales & Reservas",
+        "description": "Tus clientes escanean un código QR o abren un enlace para explorar el menú interactivo, reservar una mesa o agendar una cita en pocos pasos.",
+        "benefits": [
+          "Menú o lista de servicios accesible desde el celular",
+          "Precios y disponibilidad fáciles de actualizar",
+          "Reservas y citas organizadas por fecha y hora"
+        ],
+        "cta": "Quiero un menú o sistema de reservas",
+        "contactMsg": "¡Hola! Me interesa un menú digital o un sistema de reservas para gestionar mesas o citas en mi negocio."
+      }
+    },
     "pos": {
-      "badge": "PRÓXIMAMENTE",
-      "title": "Lumen POS",
-      "subtitle": "El sistema de Punto de Venta más completo y escalable para tu negocio. Controla ventas, inventarios y mejora tu gestión operativa con nuestros planes a la medida.",
+      "badge": "Lumen POS",
+      "title": "Sistemas de Gestión y Caja",
+      "subtitle": "Controla ventas, inventario y operaciones desde un sistema de punto de venta que crece con tu negocio.",
       "billing": {
+        "label": "Periodo de facturación",
         "monthly": "Mensual",
         "quarterly": "Trimestral",
         "annual": "Anual",
@@ -80,7 +106,7 @@
         "billedQuarterly": "Facturado cada 3 meses",
         "billedAnnually": "Facturado anualmente"
       },
-      "popular": "El Más Elegido",
+      "popular": "Más Popular",
       "cta": "Reservar mi prueba gratuita",
       "contactMsg": "Quiero reservar mi prueba gratuita de Lumen POS",
       "plans": {
@@ -105,53 +131,23 @@
           "f3": "Usuarios ilimitados",
           "f4": "Soporte dedicado 24/7"
         }
-      }
-    },
-    "custom": {
-      "badge": "DESARROLLO A LA MEDIDA",
-      "title": "Si lo podés imaginar, lo podemos desarrollar",
-      "subtitle": "No importa el tamaño ni la complejidad. Diseñamos, construimos y mantenemos el software exacto que tu empresa necesita.",
-      "cta": "Contanos tu proyecto",
-      "contactMsg": "¡Hola! Me gustaría contarles sobre un proyecto que quiero desarrollar a la medida.",
-      "services": {
-        "webSystems": {
-          "badge": "Gestión & Operaciones",
-          "title": "Sistemas Web & Paneles de Control",
-          "desc": "Digitalizamos y automatizamos la operativa de tu negocio con paneles centralizados, intuitivos y diseñados para tu día a día.",
-          "h1": "Métricas en tiempo real",
-          "h2": "Control de roles y accesos",
-          "h3": "Flujos automatizados"
+      },
+      "pillars": {
+        "sales": {
+          "title": "Control de Caja y Ventas",
+          "description": "Apertura, cierre y arqueo al instante."
         },
-        "mobile": {
-          "badge": "iOS & Android",
-          "title": "Aplicaciones Móviles",
-          "desc": "Llevá tu servicio a las manos de tus clientes o equipá a tu equipo en terreno con apps veloces, modernas y fáciles de usar.",
-          "h1": "Diseño UX/UI intuitivo",
-          "h2": "Notificaciones y alertas",
-          "h3": "Sincronización en la nube"
+        "inventory": {
+          "title": "Inventario en Tiempo Real",
+          "description": "Alertas de stock y control por sucursal."
         },
-        "platforms": {
-          "badge": "Ventas & Presencia",
-          "title": "Plataformas Web & Portales",
-          "desc": "Sitios corporativos y portales transaccionales de alto rendimiento pensados para convertir visitas en clientes reales.",
-          "h1": "Carga ultra rápida",
-          "h2": "Optimizado para móviles",
-          "h3": "Catálogos y autogestión"
-        },
-        "integrations": {
-          "badge": "Conectividad",
-          "title": "Integraciones & APIs",
-          "desc": "Conectamos tu ecosistema digital: pasarelas de pago, facturación electrónica, WhatsApp, CRMs y sistemas existentes.",
-          "h1": "Pasarelas de pago locales",
-          "h2": "WhatsApp y automatizaciones",
-          "h3": "APIs seguras y escalables"
+        "reports": {
+          "title": "Reportes Inteligentes",
+          "description": "Métricas claras para tomar decisiones."
         }
       }
     },
     "showcase": {
-      "badge": "Portfolio",
-      "title": "Proyectos Destacados",
-      "subtitle": "Un vistazo a algunas de las soluciones digitales que hemos construido e implementado.",
       "seeDetails": "Ver más detalles"
     }
   },
@@ -174,15 +170,16 @@
   "contact": {
     "title": "Hablemos",
     "subtitle": "Ya sea que necesites automatizar un proceso o construir un sistema desde cero, estamos listos para ayudarte.",
-    "cardTitle": "Contáctanos",
-    "cardSubtitle": "Envíanos un correo y discutamos las necesidades de tu empresa.",
-    "form": {
-      "name": "Nombre",
-      "email": "Correo",
-      "message": "Detalles del proyecto o mensaje",
-      "send": "Enviar Mensaje",
-      "sending": "Enviando..."
-    }
+    "cardTitle": "Hablemos directamente",
+    "cardSubtitle": "Escríbenos por WhatsApp o correo. Te responderemos lo antes posible.",
+    "socialTitle": "Redes sociales",
+    "messageLabel": "Mensaje para tu consulta",
+    "clearMessage": "Quitar mensaje",
+    "whatsapp": "WhatsApp directo",
+    "openGmail": "Abrir Gmail",
+    "copyEmail": "Copiar correo",
+    "copied": "Copiado",
+    "copyError": "No se pudo copiar el correo. Puedes seleccionarlo y copiarlo manualmente."
   },
   "footer": {
     "tagline": "Creamos software y sistemas a medida para llevar tu negocio al siguiente nivel.",

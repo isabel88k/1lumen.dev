@@ -1,97 +1,77 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import React, { useState, lazy, Suspense } from "react";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
+import { useState, lazy, Suspense } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
-import Navbar from "./components/Navbar";
-import Home from "./Pages/Home";
-import About from "./Pages/About";
-import AnimatedBackground from "./components/Background";
-import { AnimatePresence } from "framer-motion";
-import Footer from "./components/Footer";
 
-import Login from "./Pages/Login";
-import Dashboard from "./Pages/Dashboard";
-import ProtectedRoute from "./components/ProtectedRoute";
-
+const Navbar = lazy(() => import("./components/Navbar"));
+const Home = lazy(() => import("./Pages/Home"));
+const About = lazy(() => import("./Pages/About"));
+const WelcomeScreen = lazy(() => import("./Pages/WelcomeScreen"));
+const Footer = lazy(() => import("./components/Footer"));
+const Login = lazy(() => import("./Pages/Login"));
+const Dashboard = lazy(() => import("./Pages/Dashboard"));
+const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
 const Website = lazy(() => import("./Pages/Website"));
 const ContactPage = lazy(() => import("./Pages/Contact"));
 const ProjectDetails = lazy(() => import("./components/ProjectDetail"));
-const WelcomeScreen = lazy(() => import("./Pages/WelcomeScreen"));
 const NotFoundPage = lazy(() => import("./Pages/404"));
-
-const LandingPage = ({ showWelcome, setShowWelcome }) => {
-  return (
-    <>
-      <AnimatePresence mode="wait">
-        {showWelcome && (
-          <Suspense fallback={null}>
-            <WelcomeScreen onLoadingComplete={() => setShowWelcome(false)} />
-          </Suspense>
-        )}
-      </AnimatePresence>
-
-      {!showWelcome && (
-        <>
-          <Navbar />
-
-          <Home />
-          <Suspense fallback={<div className="h-20" />}>
-            <Website />
-          </Suspense>
-          <About />
-          <Suspense fallback={<div className="h-20" />}>
-            <ContactPage />
-          </Suspense>
-          <Footer />
-        </>
-      )}
-    </>
-  );
-};
-
-const ProjectPageLayout = () => (
-  <>
-    <Suspense fallback={<div className="min-h-screen" />}>
-      <ProjectDetails />
-    </Suspense>
-    <Footer />
-  </>
-);
+const HeroLab = lazy(() => import("./Pages/HeroLab"));
 
 function App() {
   const [showWelcome, setShowWelcome] = useState(true);
 
-  return (
+  const landingPage = (
+    <Suspense fallback={null}>
+      <div inert={showWelcome ? "" : undefined} aria-hidden={showWelcome || undefined}>
+        <Navbar />
+        <Home />
+        <Suspense fallback={<div className="h-20" />}>
+          <Website />
+        </Suspense>
+        <About />
+        <Suspense fallback={<div className="h-20" />}>
+          <ContactPage />
+        </Suspense>
+        <Footer />
+      </div>
+      {showWelcome && <WelcomeScreen onLoadingComplete={() => setShowWelcome(false)} />}
+    </Suspense>
+  );
 
+  return (
     <HelmetProvider>
-      <div className="pointer-events-none">
-  <AnimatedBackground />
-</div>
       <BrowserRouter>
         <Routes>
           {/* PUBLIC */}
-          <Route
-            path="/"
-            element={
-              <LandingPage
-                showWelcome={showWelcome}
-                setShowWelcome={setShowWelcome}
-              />
-            }
-          />
+          <Route path="/" element={landingPage} />
+
+          <Route path="/lab-hero">
+            <Route index element={<Navigate to="v5" replace />} />
+            <Route
+              path="v5"
+              element={
+                <Suspense fallback={<div className="min-h-screen bg-white" />}>
+                  <HeroLab />
+                </Suspense>
+              }
+            />
+            <Route path=":variantId" element={<Navigate to="../v5" replace />} />
+          </Route>
 
           <Route path="/project/:slug" element={<ProjectPageLayout />} />
 
           {/* AUTH */}
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Suspense fallback={null}><Login /></Suspense>} />
 
           {/* ADMIN (PROTECTED) */}
           <Route
             path="/dashboard/*"
             element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
+              <Suspense fallback={null}>
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              </Suspense>
             }
           />
 
@@ -109,5 +89,16 @@ function App() {
     </HelmetProvider>
   );
 }
+
+const ProjectPageLayout = () => (
+  <>
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <ProjectDetails />
+    </Suspense>
+    <Suspense fallback={null}>
+      <Footer />
+    </Suspense>
+  </>
+);
 
 export default App;
