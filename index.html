@@ -1,22 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-  <!-- Basic -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/png" href="/Photo.jpg" />
 
-  <!-- Preload Google Font -->
+  <!-- Favicons & Web App Manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Preload LCP Hero Poster -->
+  <link rel="preload" as="image" href="/hero/desktop-poster.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="/hero/mobile-poster.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high" />
+
+  <!-- Preconnect & Non-Blocking Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-
   <link
     rel="preload"
     as="style"
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Poppins:wght@400;500;600&amp;display=swap"
     onload="this.onload=null;this.rel='stylesheet'"
   />
-
   <noscript>
     <link
       rel="stylesheet"
@@ -25,77 +33,126 @@
   </noscript>
 
   <!-- Main SEO -->
-  <title>Lumen | Software &amp; Web Studio — Iluminando el camino digital de tu empresa</title>
+  <title>Lumen | Software &amp; Web Studio — Desarrollo Web, Apps y Lumen POS en Bolivia</title>
   <meta
     name="description"
-    content="Official website of Lumen, Tech Company focused on building scalable systems, automation, and efficient architectures. I strive to deliver reliable and high-performance solutions in every project."
+    content="Estudio de desarrollo web, software a medida, Lumen POS y marketing digital en Santa Cruz de la Sierra, Bolivia. Creamos sistemas, sitios y tiendas online que impulsan tu negocio."
   />
-  <meta
-    name="keywords"
-    content="Lumen, Tech Company, DevOps, Automation, Systems, APIs, Microservices, Python, Node.js, PostgreSQL, Docker, Website"
-  />
-  <meta name="author" content="Lumen" />
+  <meta name="author" content="Lumen — Software &amp; Web Studio" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 
   <!-- Theme / PWA -->
-  <meta name="theme-color" content="#030014" />
+  <meta name="theme-color" content="#141517" />
+  <meta name="color-scheme" content="light" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
+  <!-- Canonical -->
+  <link rel="canonical" href="__SITE_URL__/" />
+
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://lumen.vercel.app/" />
-  <meta property="og:title" content="Lumen | Tech Company" />
+  <meta property="og:site_name" content="Lumen" />
+  <meta property="og:locale" content="es_BO" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="__SITE_URL__/" />
+  <meta property="og:title" content="Lumen | Software &amp; Web Studio — Iluminando el camino digital de tu empresa" />
   <meta
     property="og:description"
-    content="Official website of Lumen, Tech Company focused on systems, automation, and scalable architectures."
+    content="Desarrollo web, apps a medida, Lumen POS y marketing digital en Santa Cruz de la Sierra, Bolivia."
   />
-  <meta property="og:image" content="https://islumen.vercel.app/Meta.png" />
+  <meta property="og:image" content="__SITE_URL__/og-lumen.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lumen — Software &amp; Web Studio en Santa Cruz de la Sierra, Bolivia" />
 
-  <!-- Twitter -->
+  <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://islumen.vercel.app/" />
-  <meta name="twitter:title" content="Lumen | Tech Company" />
+  <meta name="twitter:url" content="__SITE_URL__/" />
+  <meta name="twitter:title" content="Lumen | Software &amp; Web Studio" />
   <meta
     name="twitter:description"
-    content="Official website of Lumen, Tech Company focused on systems, automation, and scalable architectures."
+    content="Desarrollo web, apps a medida, Lumen POS y marketing digital en Santa Cruz de la Sierra, Bolivia."
   />
-  <meta name="twitter:image" content="https://islumen.vercel.app/Meta.png" />
+  <meta name="twitter:image" content="__SITE_URL__/og-lumen.png" />
+  <meta name="twitter:image:alt" content="Lumen — Software &amp; Web Studio" />
 
-  <!-- Canonical -->
-  <link rel="canonical" href="https://islumen.vercel.app/" />
-
-  <!-- Structured Data: Organization -->
+  <!-- Structured Data: Organization, ProfessionalService & WebSite -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Lumen",
-    "url": "https://islumen.vercel.app",
-    "image": "https://islumen.vercel.app/Photo.jpg",
-    "jobTitle": "Tech Company",
-    "description": "I focus on building scalable systems and automation, always striving to deliver efficient, reliable, and high-performance solutions in every project I work on.",
-    "sameAs": [
-      "https://www.linkedin.com/in/Lumen_Lumen/",
-      "https://www.instagram.com/Lumen_Lumen/?hl=id",
-      "https://github.com/lumen-org",
-      "https://www.tiktok.com/@Lumen_Lumen"
+    "@graph": [
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": "__SITE_URL__/#organization",
+        "name": "Lumen",
+        "alternateName": "Lumen — Software & Web Studio",
+        "url": "__SITE_URL__",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "__SITE_URL__/icon-512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "__SITE_URL__/og-lumen.png",
+        "description": "Estudio de desarrollo web, software a medida, Lumen POS y marketing digital en Santa Cruz de la Sierra, Bolivia.",
+        "email": "hola@1lumen.dev",
+        "telephone": "+59176440346",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Santa Cruz de la Sierra",
+          "addressRegion": "Santa Cruz",
+          "addressCountry": "BO"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Santa Cruz de la Sierra" },
+          { "@type": "Country", "name": "Bolivia" }
+        ],
+        "founder": [
+          { "@type": "Person", "name": "Yoel Bulacia", "jobTitle": "Lead Developer" },
+          { "@type": "Person", "name": "Isabel Vaquera", "jobTitle": "Project Director" }
+        ],
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "telephone": "+59176440346",
+            "email": "hola@1lumen.dev",
+            "contactType": "customer service",
+            "availableLanguage": ["Spanish", "English"]
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/lumen.devs/",
+          "https://tiktok.com/@lumen.devs",
+          "https://www.linkedin.com/in/bulacia-yoel/",
+          "https://github.com/1Benji-1"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "__SITE_URL__/#website",
+        "url": "__SITE_URL__",
+        "name": "Lumen — Software & Web Studio",
+        "inLanguage": ["es", "en"],
+        "publisher": { "@id": "__SITE_URL__/#organization" }
+      }
     ]
   }
   </script>
 </head>
 
 <body>
-  <!-- Important text content for SEO -->
-  <header style="display: none;">
-    <h1>Lumen</h1>
-    <p>
-      I focus on building scalable systems and automation, always striving to deliver efficient, reliable, and high-performance solutions in every project I work on.
-    </p>
-  </header>
-
-  <!-- React Root -->
   <div id="root"></div>
+
+  <noscript>
+    <div style="font-family: system-ui, sans-serif; max-width: 680px; margin: 48px auto; padding: 24px; color: #242423;">
+      <h1>Lumen — Software &amp; Web Studio</h1>
+      <p>Iluminando el camino digital de tu empresa. Desarrollamos sitios web, apps a medida, Lumen POS y marketing digital desde Santa Cruz de la Sierra, Bolivia.</p>
+      <p>Contacto directo: <a href="https://wa.me/59176440346">WhatsApp (+591 76440346)</a> · <a href="mailto:hola@1lumen.dev">hola@1lumen.dev</a></p>
+    </div>
+  </noscript>
 
   <script type="module" src="/src/main.jsx"></script>
 </body>

@@ -1,63 +1,88 @@
-import React from 'react';
-import { Home, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Home } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import SeoHead from "../components/SeoHead";
+import { PROJECTS_PATH, SERVICE_LINES } from "../utils/navigation";
 
 export default function NotFoundPage() {
-  const handleGoBack = () => {
-    window.history.back();
-  };
-
-  const handleGoHome = () => {
-    // In a real app, you would use your router's navigation
-    window.location.href = '/';
-  };
+  const { t } = useTranslation();
+  const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-4">
-      <div className="text-center">
-        {/* 404 Number */}
-        <div className="mb-8">
-          <h1 className="text-9xl font-bold text-gray-800 mb-4 animate-bounce">
-            404
-          </h1>
-          <div className="w-24 h-1 bg-indigo-500 mx-auto rounded-full"></div>
+    <main className="flex min-h-screen flex-col items-center justify-center bg-white px-[5%] py-16 text-lumen-dark">
+      <SeoHead
+        title={`${t("notFound.title")} | Lumen`}
+        description={t("notFound.description")}
+        noindex
+      />
+
+      <div className="w-full max-w-xl rounded-3xl border border-lumen-ice bg-lumen-snow p-7 text-center shadow-sm sm:p-10">
+        <div className="mx-auto grid size-14 place-items-center rounded-2xl bg-[#141517]">
+          <img
+            src="/lumen-star.png"
+            alt=""
+            width="28"
+            height="28"
+            className="size-7 object-contain invert"
+          />
         </div>
 
-        {/* Message */}
-        <div className="mb-8">
-          <h2 className="text-3xl font-semibold text-gray-700 mb-4">
-            ¡Ups! Página No Encontrada
-          </h2>
-          <p className="text-lg text-gray-600 max-w-md mx-auto leading-relaxed">
-            La página que buscas puede haber sido movida, eliminada o nunca existió.
+        <p className="mt-5 font-display text-xs font-extrabold uppercase tracking-[0.2em] text-lumen-dark/70">
+          Error 404
+        </p>
+        <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+          {t("notFound.title")}
+        </h1>
+        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-lumen-dark/80 sm:text-base">
+          {t("notFound.description")}
+        </p>
+
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            to="/"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-lumen-lime px-5 py-3 text-sm font-bold text-lumen-dark transition-colors hover:bg-lumen-ice focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark"
+          >
+            <Home aria-hidden="true" className="size-4" />
+            {t("notFound.goHome")}
+          </Link>
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#738291] bg-white px-5 py-3 text-sm font-semibold text-lumen-dark transition-colors hover:bg-lumen-ice/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark"
+          >
+            <ArrowLeft aria-hidden="true" className="size-4" />
+            {t("notFound.goBack")}
+          </button>
+        </div>
+
+        <nav aria-label={t("notFound.quickLinks")} className="mt-8 border-t border-lumen-ice pt-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-lumen-dark/70">
+            {t("notFound.quickLinks")}
           </p>
-        </div>
-
-        {/* Illustration */}
-        <div className="mb-8">
-          <div className="w-32 h-32 mx-auto bg-indigo-100 rounded-full flex items-center justify-center mb-6">
-            <div className="text-6xl">🔍</div>
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <button
-            onClick={handleGoBack}
-            className="flex items-center gap-2 px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors duration-200 shadow-md hover:shadow-lg"
-          >
-            <ArrowLeft size={20} />
-            Volver
-          </button>
-
-          <button
-            onClick={handleGoHome}
-            className="flex items-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors duration-200 shadow-md hover:shadow-lg"
-          >
-            <Home size={20} />
-            Inicio
-          </button>
-        </div>
+          <ul className="mt-3 flex flex-wrap justify-center gap-2">
+            {SERVICE_LINES.map(({ key, path }) => (
+              <li key={key}>
+                <Link
+                  to={path}
+                  className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-lumen-ice bg-white px-3 py-1.5 text-xs font-semibold text-lumen-dark hover:border-lumen-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark"
+                >
+                  {t(`site.lines.${key}.title`)}
+                  <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                to={PROJECTS_PATH}
+                className="inline-flex min-h-10 items-center gap-1 rounded-lg border border-lumen-ice bg-white px-3 py-1.5 text-xs font-semibold text-lumen-dark hover:border-lumen-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark"
+              >
+                {t("site.projects.title")}
+                <ArrowUpRight aria-hidden="true" className="size-3.5" />
+              </Link>
+            </li>
+          </ul>
+        </nav>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,97 +1,80 @@
+/* eslint-disable react/prop-types -- Props are documented with JSDoc. */
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher";
+import { PROJECTS_PATH, SERVICE_LINES } from "../utils/navigation";
 
-const NAV_ITEMS = [
-  { href: "#Home", key: "home" },
-  { href: "#Projects", key: "projects" },
-  { href: "#About", key: "about" },
-  { href: "#Contact", key: "contact" },
-];
+const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark";
+const NAV_LINK = `inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm font-semibold transition-colors hover:bg-lumen-ice/35 aria-[current=page]:bg-lumen-ice/50 ${FOCUS}`;
+const CONTACT_BUTTON = `inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-lumen-lime px-4 py-2.5 text-sm font-bold hover:bg-lumen-ice ${FOCUS}`;
 
-const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#242423]";
-const CONTACT_BUTTON = "group inline-flex items-center justify-center gap-2 rounded-lg bg-[#AFFF00] px-4 py-2.5 text-sm font-semibold text-[#242423] ring-1 ring-inset ring-transparent transition-colors hover:ring-[#242423] " + FOCUS;
-
-export default function Navbar() {
+/** @param {{ onContact: () => void }} props */
+export default function Navbar({ onContact }) {
   const { t } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("#Home");
+  const location = useLocation();
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState(null);
+  const navRef = useRef(null);
   const menuButton = useRef(null);
+  const groupButton = useRef(null);
+
+  function closeNavigation() {
+    setMobileOpen(false);
+    setOpenGroup(null);
+  }
 
   useEffect(() => {
-    const updateActiveSection = () => {
-      const sections = NAV_ITEMS.map(({ href }) => {
-        const element = document.querySelector(href);
-        return element && { href, top: element.getBoundingClientRect().top };
-      }).filter(Boolean).sort((a, b) => b.top - a.top);
+    closeNavigation();
+  }, [location.key]);
 
-      if (!sections.length) return;
-
-      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5;
-      const current = nearBottom ? sections[0] : sections.find(({ top }) => top <= 120) ?? sections[sections.length - 1];
-      setActiveSection(current.href);
-    };
-
-    updateActiveSection();
-    window.addEventListener("scroll", updateActiveSection, { passive: true });
-    window.addEventListener("resize", updateActiveSection);
-    return () => {
-      window.removeEventListener("scroll", updateActiveSection);
-      window.removeEventListener("resize", updateActiveSection);
-    };
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    desktop.addEventListener("change", closeNavigation);
+    return () => desktop.removeEventListener("change", closeNavigation);
   }, []);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!mobileOpen && !openGroup) return;
 
-    const desktop = window.matchMedia("(min-width: 768px)");
-    const closeOnDesktop = (event) => {
-      if (event.matches) setIsOpen(false);
-    };
-    const closeOnEscape = (event) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
+    function dismissOutside(event) {
+      if (!navRef.current?.contains(event.target)) closeNavigation();
+    }
+    function dismissOnEscape(event) {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      if (openGroup) {
+        setOpenGroup(null);
+        groupButton.current?.focus();
+      } else {
+        setMobileOpen(false);
         menuButton.current?.focus();
       }
-    };
+    }
 
-    desktop.addEventListener("change", closeOnDesktop);
-    window.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", dismissOutside);
+    document.addEventListener("keydown", dismissOnEscape);
     return () => {
-      desktop.removeEventListener("change", closeOnDesktop);
-      window.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", dismissOutside);
+      document.removeEventListener("keydown", dismissOnEscape);
     };
-  }, [isOpen]);
+  }, [mobileOpen, openGroup]);
 
-  const scrollToSection = (event) => {
-    const href = event.currentTarget.hash;
-    const section = document.querySelector(href);
-    if (!section || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-    event.preventDefault();
-    setIsOpen(false);
-    if (window.location.hash !== href) window.history.pushState(null, "", href);
-
-    window.scrollTo({
-      top: section.getBoundingClientRect().top + window.scrollY - 70,
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-    });
-  };
-
-  const contactButton = (
-    <a href="#Contact" onClick={scrollToSection} className={CONTACT_BUTTON}>
-      {t("nav.contact")}
-      <ArrowUpRight aria-hidden="true" className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
-    </a>
-  );
+  function showContact() {
+    onContact();
+  }
 
   return (
-    <nav className="fixed inset-x-0 top-0 z-50 border-b border-[#C9DAEA] bg-[#F4F7F9] text-[#242423]">
-      <div className="mx-auto flex h-[70px] items-center justify-between px-[5%] lg:px-[10%]">
-        <a
-          href="#Home"
-          onClick={scrollToSection}
+    <nav
+      ref={navRef}
+      aria-label={t("site.navigation.label")}
+      className="fixed inset-x-0 top-0 z-50 border-b border-lumen-ice bg-lumen-snow text-lumen-dark"
+    >
+      <div className="mx-auto flex h-[70px] w-full max-w-[1440px] items-center justify-between gap-3 px-[5%] xl:px-14">
+        <Link
+          to="/"
+          onClick={closeNavigation}
           aria-label={`Lumen · ${t("nav.home")}`}
           className={`group grid size-11 shrink-0 place-items-center rounded-lg transition-colors hover:bg-lumen-ice/30 ${FOCUS}`}
         >
@@ -102,57 +85,82 @@ export default function Navbar() {
             height="32"
             className="size-8 object-contain motion-safe:transition-transform motion-safe:group-hover:rotate-12"
           />
-        </a>
+        </Link>
 
-        <div className="hidden items-center gap-5 md:flex lg:gap-7">
-          {NAV_ITEMS.map(({ href, key }) => (
-            <a
-              key={key}
-              href={href}
-              onClick={scrollToSection}
-              aria-current={activeSection === href ? "location" : undefined}
-              className={`relative whitespace-nowrap rounded-sm py-2 text-sm font-medium after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-[#AFFF00] after:transition-transform hover:after:scale-x-100 aria-[current=location]:after:scale-x-100 ${FOCUS}`}
-            >
-              {t(`nav.${key}`)}
-            </a>
-          ))}
-          <LanguageSwitcher />
-          {contactButton}
+        <div
+          id="primary-navigation-links"
+          className={`${mobileOpen ? "grid" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-71px)] gap-3 overflow-y-auto border-b border-lumen-ice bg-lumen-snow px-[5%] pb-5 pt-3 shadow-lg shadow-lumen-dark/10 lg:static lg:flex lg:max-h-none lg:items-center lg:gap-0 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
+        >
+          <ul className="grid gap-1 lg:flex lg:items-center lg:gap-0 xl:gap-2">
+            {SERVICE_LINES.map(({ key, path, sections }) => (
+              <li key={key} className="relative min-w-0">
+                <div className="flex items-center">
+                  <NavLink to={path} end onClick={closeNavigation} className={`${NAV_LINK} flex-1 whitespace-nowrap lg:flex-none`}>
+                    {key === "pos" && <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-lumen-lime ring-1 ring-lumen-dark/25" />}
+                    {t(`site.lines.${key}.title`)}
+                  </NavLink>
+                  <button
+                    type="button"
+                    aria-label={t("site.navigation.toggle", { section: t(`site.lines.${key}.title`) })}
+                    aria-controls={`nav-${key}`}
+                    aria-expanded={openGroup === key}
+                    onClick={(event) => {
+                      groupButton.current = event.currentTarget;
+                      setOpenGroup((current) => current === key ? null : key);
+                    }}
+                    className={`grid size-10 shrink-0 place-items-center rounded-lg hover:bg-lumen-ice/45 lg:size-7 ${FOCUS}`}
+                  >
+                    <ChevronDown aria-hidden="true" className={`size-4 motion-safe:transition-transform ${openGroup === key ? "rotate-180" : ""}`} />
+                  </button>
+                </div>
+                <ul
+                  id={`nav-${key}`}
+                  hidden={openGroup !== key}
+                  className="my-1 space-y-1 rounded-xl border border-lumen-ice bg-white p-1.5 lg:absolute lg:left-0 lg:top-full lg:z-10 lg:mt-2 lg:w-max lg:min-w-56 lg:max-w-72 lg:p-2 lg:shadow-xl lg:shadow-lumen-dark/10"
+                >
+                  {sections.map((id) => (
+                    <li key={id}>
+                      <Link
+                        to={`${path}#${id}`}
+                        onClick={closeNavigation}
+                        className={`block rounded-lg px-3 py-2.5 text-sm leading-snug transition-colors hover:bg-lumen-snow ${FOCUS}`}
+                      >
+                        {t(`site.anchors.${id}`)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+            <li>
+              <NavLink to={PROJECTS_PATH} end onClick={closeNavigation} className={NAV_LINK}>{t("site.projects.title")}</NavLink>
+            </li>
+          </ul>
+          <button type="button" onClick={showContact} className={`${CONTACT_BUTTON} w-fit lg:hidden`}>
+            {t("contact.title")}<ArrowUpRight aria-hidden="true" className="size-4" />
+          </button>
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitcher />
+          <button type="button" onClick={showContact} className={`${CONTACT_BUTTON} hidden lg:inline-flex`}>
+            {t("contact.title")}<ArrowUpRight aria-hidden="true" className="size-4" />
+          </button>
           <button
             ref={menuButton}
             type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-expanded={isOpen}
-            aria-controls="mobile-navigation"
-            aria-label={t(isOpen ? "nav.closeMenu" : "nav.openMenu")}
-            className={`rounded-lg border border-[#C9DAEA] p-2 transition-colors hover:bg-[#C9DAEA] ${FOCUS}`}
+            onClick={() => {
+              setMobileOpen(!mobileOpen);
+              setOpenGroup(null);
+            }}
+            aria-expanded={mobileOpen}
+            aria-controls="primary-navigation-links"
+            aria-label={t(mobileOpen ? "nav.closeMenu" : "nav.openMenu")}
+            className={`grid size-10 place-items-center rounded-lg border border-lumen-ice hover:bg-lumen-ice lg:hidden ${FOCUS}`}
           >
-            {isOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
+            {mobileOpen ? <X aria-hidden="true" className="size-5" /> : <Menu aria-hidden="true" className="size-5" />}
           </button>
         </div>
-      </div>
-
-      <div
-        id="mobile-navigation"
-        hidden={!isOpen}
-        className="max-h-[calc(100dvh-70px)] overflow-y-auto border-t border-[#C9DAEA] px-[5%] pb-5 pt-3 md:hidden"
-      >
-        {NAV_ITEMS.map(({ href, key }) => (
-          <a
-            key={key}
-            href={href}
-            onClick={scrollToSection}
-            aria-current={activeSection === href ? "location" : undefined}
-            className={`block rounded-lg px-4 py-3 text-sm font-medium transition-colors hover:bg-[#C9DAEA] aria-[current=location]:bg-[#C9DAEA] ${FOCUS}`}
-          >
-            {t(`nav.${key}`)}
-          </a>
-        ))}
-        <div className="mt-3 flex">{contactButton}</div>
       </div>
     </nav>
   );

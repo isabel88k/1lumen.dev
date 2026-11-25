@@ -1,0 +1,22 @@
+{
+  "name": "Lumen — Software & Web Studio",
+  "short_name": "Lumen",
+  "description": "Desarrollo web, apps a medida, Lumen POS y marketing digital en Santa Cruz de la Sierra, Bolivia.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#141517",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

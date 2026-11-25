@@ -1,0 +1,111 @@
+CONTENIDO ACTUAL DE LA PÁGINA DE LUMEN
+Lumen | Software & Web Studio
+23 de noviembre de 2026
+
+El sitio presenta los servicios de desarrollo web y software a medida de
+Lumen. Desde la página principal se pueden conocer las soluciones del estudio,
+comparar los planes de Lumen POS, ver quiénes forman el equipo y abrir una
+conversación por WhatsApp o correo. La página está disponible en español e
+inglés y se adapta a celulares, tabletas y computadoras.
+
+BIENVENIDA Y NAVEGACIÓN
+
+Al entrar aparece una estrella blanca con halo azul hielo sobre fondo carbón.
+La estrella se expande, el fondo se ilumina y la animación da paso al sitio en
+unos 2,4 segundos. Si el dispositivo tiene activado el movimiento reducido,
+la bienvenida usa una transición breve sin la expansión de la estrella.
+
+La barra fija superior incluye una estrella que lleva a Inicio, enlaces a
+Inicio, Soluciones, Nosotros y Contacto, y un selector de idioma. En celular,
+los enlaces se agrupan en un menú desplegable. La barra indica qué sección
+está activa mientras se recorre la página.
+
+INICIO
+
+El primer bloque muestra el logotipo oscuro oficial de Lumen y el eslogan
+«Iluminando el camino digital de tu empresa» sobre fondo blanco.
+
+- Desde 768 px, el logo y el eslogan aparecen en la columna izquierda y la
+  animación de una laptop girando ocupa la derecha. La laptop tiene una
+  ampliación del 10 % para aprovechar mejor el espacio.
+- Por debajo de 768 px, el logo, el eslogan y la animación de un teléfono
+  quedan centrados y apilados debajo del menú. El tamaño del video se adapta
+  a la altura disponible para que los tres elementos quepan en la primera
+  pantalla. La vista se comprobó a 390 × 844 y 320 × 568 px.
+
+Cada tamaño usa su propio video y su propia imagen de portada desde
+public/hero/. Los archivos se ofrecen en WebM y MP4. La animación se reproduce
+en silencio y en bucle, y se pausa al salir de la zona visible. Los bordes del
+video se difuminan para integrarse con el fondo blanco.
+
+SOLUCIONES Y PRODUCTOS
+
+- Presencia Web & Catálogos con Pedidos. Presenta catálogos para tiendas y
+  marcas, con fotos, precios y categorías. Los compradores pueden armar un
+  pedido desde el celular, y el negocio puede recibirlo por WhatsApp o en un
+  panel web. El catálogo se puede compartir con un enlace o código QR.
+- Menús Digitales & Reservas. Presenta menús y listas de servicios para
+  restaurantes, cafeterías, clínicas y otros negocios. El cliente puede
+  consultar el menú y solicitar una reserva de mesa o una cita.
+
+Cada solución incluye beneficios, un botón de consulta y dos espacios de
+video rotulados «Ejemplo visual» y «Cómo funciona». Los cuatro espacios
+utilizan por ahora el mismo clip de muestra, Animation2-1.mp4.
+
+LUMEN POS
+
+La sección «Sistemas de Gestión y Caja» presenta Lumen POS y sus funciones
+de caja y ventas, inventario en tiempo real y reportes. El selector cambia
+los importes según se elija la facturación mensual, trimestral o anual.
+
+Plan          Mensual     Trimestral     Anual
+Standard        Bs 99         Bs 250     Bs 900
+Pro            Bs 199         Bs 500   Bs 1.800
+Enterprise     Bs 399       Bs 1.000   Bs 3.600
+
+- Standard. Punto de venta, inventario básico, un usuario y soporte estándar.
+- Pro. Incluye Standard, reportes avanzados, hasta cinco usuarios y soporte
+  prioritario. La tarjeta está marcada como «Más popular».
+- Enterprise. Incluye Pro, gestión de varias sucursales, usuarios ilimitados
+  y soporte dedicado 24/7.
+
+El botón «Reservar mi prueba gratuita» lleva a Contacto con un mensaje
+preparado para solicitar la prueba. La gestión de la solicitud continúa por
+WhatsApp o correo.
+
+NOSOTROS
+
+La sección explica el trabajo del estudio en software a medida, plataformas
+web y automatización. Incluye un compromiso de calidad y presenta al equipo
+fundador con fotografías, funciones y enlaces a sus perfiles.
+
+- Yoel Bulacia, líder de desarrollo.
+- Isabel Vaquera, directora de proyectos.
+
+La página muestra tres indicadores con contadores animados: 5 sistemas
+entregados, 100 % de garantía de calidad y 4 años de experiencia.
+
+CONTACTO Y PIE DE PÁGINA
+
+En «Hablemos» hay accesos directos a WhatsApp (+591 76440346) y a Gmail
+(Lumenvaca178@gmail.com), un botón para copiar el correo y enlaces a LinkedIn,
+Instagram, GitHub y TikTok. Cuando se llega desde Soluciones o Lumen POS, el
+mensaje preparado se puede editar o quitar antes de abrir WhatsApp o Gmail.
+El visitante realiza el envío desde el servicio que elija.
+
+Al pie aparecen el logo completo, una descripción breve del estudio, enlaces
+de navegación, redes y canales de contacto, la ubicación en Santa Cruz de la
+Sierra (Bolivia) y un botón para volver arriba.
+
+DISEÑO Y ESTRUCTURA
+
+La identidad visual combina fondo blanco, textos carbón, superficies blanco
+nieve y detalles azul hielo y verde lima. Los titulares usan Plus Jakarta Sans
+y el texto general usa Poppins. El sitio está construido con React, Vite y
+Tailwind CSS, con Framer Motion para varias interacciones y react-i18next para
+los idiomas.
+
+Fuera de la página principal, el proyecto incluye rutas de detalle de proyectos,
+inicio de sesión, un panel protegido para administrar proyectos, certificados y
+comentarios, y una pantalla para páginas no encontradas. Las funciones de datos
+y autenticación de esas rutas usan Supabase.

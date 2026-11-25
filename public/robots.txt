@@ -1,3 +1,7 @@
 User-agent: *
 Allow: /
-Sitemap: https://islumen.vercel.app/sitemap.xml
+Disallow: /login
+Disallow: /dashboard
+Disallow: /dashboard/
+
+Sitemap: https://1lumen.dev/sitemap.xml

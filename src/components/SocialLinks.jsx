@@ -5,7 +5,7 @@ import { SpotlightCard } from "./MotionPrimitives";
 
 const SOCIALS = [
   { name: "LinkedIn", icon: Linkedin, url: "https://www.linkedin.com/in/bulacia-yoel/" },
-  { name: "Instagram", icon: Instagram, url: "https://www.instagram.com/lumen.devs/?hl=id" },
+  { name: "Instagram", icon: Instagram, url: "https://www.instagram.com/lumen.devs/" },
   { name: "GitHub", icon: Github, url: "https://github.com/1Benji-1" },
   { name: "TikTok", icon: Music2, url: "https://tiktok.com/@lumen.devs" },
 ];

@@ -1,69 +1,61 @@
-import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
-import { useState, lazy, Suspense } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
 import { HelmetProvider } from "react-helmet-async";
-import "./index.css";
+import PublicLayout from "./components/PublicLayout";
+import TopProgressBar from "./components/TopProgressBar";
+import Home from "./Pages/Home";
+import { initAnalytics, trackPageView } from "./utils/analytics";
+import { PROJECTS_PATH, SERVICE_LINES } from "./utils/navigation";
 
-const Navbar = lazy(() => import("./components/Navbar"));
-const Home = lazy(() => import("./Pages/Home"));
-const About = lazy(() => import("./Pages/About"));
-const WelcomeScreen = lazy(() => import("./Pages/WelcomeScreen"));
-const Footer = lazy(() => import("./components/Footer"));
+const LumenPos = lazy(() => import("./Pages/Website"));
+const ServicePage = lazy(() => import("./Pages/ServicePage"));
+const ProjectsPage = lazy(() => import("./Pages/PublicProjects"));
+const ProjectDetails = lazy(() => import("./components/ProjectDetail"));
+const LegalPage = lazy(() => import("./Pages/LegalPage"));
 const Login = lazy(() => import("./Pages/Login"));
 const Dashboard = lazy(() => import("./Pages/Dashboard"));
 const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
-const Website = lazy(() => import("./Pages/Website"));
-const ContactPage = lazy(() => import("./Pages/Contact"));
-const ProjectDetails = lazy(() => import("./components/ProjectDetail"));
 const NotFoundPage = lazy(() => import("./Pages/404"));
-const HeroLab = lazy(() => import("./Pages/HeroLab"));
 
-function App() {
-  const [showWelcome, setShowWelcome] = useState(true);
+const [posLine, ...agencyLines] = SERVICE_LINES;
 
-  const landingPage = (
-    <Suspense fallback={null}>
-      <div inert={showWelcome ? "" : undefined} aria-hidden={showWelcome || undefined}>
-        <Navbar />
-        <Home />
-        <Suspense fallback={<div className="h-20" />}>
-          <Website />
-        </Suspense>
-        <About />
-        <Suspense fallback={<div className="h-20" />}>
-          <ContactPage />
-        </Suspense>
-        <Footer />
-      </div>
-      {showWelcome && <WelcomeScreen onLoadingComplete={() => setShowWelcome(false)} />}
-    </Suspense>
-  );
+function AnalyticsTracker() {
+  const { pathname, search } = useLocation();
 
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      trackPageView(pathname + search, document.title);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [pathname, search]);
+
+  return null;
+}
+
+export default function App() {
   return (
     <HelmetProvider>
       <BrowserRouter>
+        <AnalyticsTracker />
+        <TopProgressBar />
         <Routes>
-          {/* PUBLIC */}
-          <Route path="/" element={landingPage} />
-
-          <Route path="/lab-hero">
-            <Route index element={<Navigate to="v5" replace />} />
-            <Route
-              path="v5"
-              element={
-                <Suspense fallback={<div className="min-h-screen bg-white" />}>
-                  <HeroLab />
-                </Suspense>
-              }
-            />
-            <Route path=":variantId" element={<Navigate to="../v5" replace />} />
+          <Route element={<PublicLayout />}>
+            <Route index element={<Home />} />
+            <Route path={posLine.path} element={<LumenPos />} />
+            {agencyLines.map((line) => (
+              <Route key={line.key} path={line.path} element={<ServicePage line={line} />} />
+            ))}
+            <Route path={PROJECTS_PATH} element={<ProjectsPage />} />
+            <Route path="/project/:slug" element={<div className="pt-[71px]"><ProjectDetails /></div>} />
+            <Route path="/aviso-legal" element={<LegalPage type="legal" />} />
+            <Route path="/privacidad" element={<LegalPage type="privacy" />} />
+            <Route path="/cookies" element={<LegalPage type="cookies" />} />
           </Route>
-
-          <Route path="/project/:slug" element={<ProjectPageLayout />} />
-
-          {/* AUTH */}
           <Route path="/login" element={<Suspense fallback={null}><Login /></Suspense>} />
-
-          {/* ADMIN (PROTECTED) */}
           <Route
             path="/dashboard/*"
             element={
@@ -74,31 +66,9 @@ function App() {
               </Suspense>
             }
           />
-
-          {/* 404 */}
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={null}>
-                <NotFoundPage />
-              </Suspense>
-            }
-          />
+          <Route path="*" element={<Suspense fallback={null}><NotFoundPage /></Suspense>} />
         </Routes>
       </BrowserRouter>
     </HelmetProvider>
   );
 }
-
-const ProjectPageLayout = () => (
-  <>
-    <Suspense fallback={<div className="min-h-screen" />}>
-      <ProjectDetails />
-    </Suspense>
-    <Suspense fallback={null}>
-      <Footer />
-    </Suspense>
-  </>
-);
-
-export default App;

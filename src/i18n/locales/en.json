@@ -1,4 +1,230 @@
 {
+  "site": {
+    "navigation": {
+      "label": "Main navigation",
+      "toggle": "{{section}} subsections"
+    },
+    "lines": {
+      "pos": {
+        "title": "Lumen POS",
+        "summary": "Ready to use · from Bs 99/month"
+      },
+      "web": {
+        "title": "Web",
+        "summary": "Websites, landing pages, and online stores",
+        "description": "We design websites to present your business, attract inquiries, and help you sell online."
+      },
+      "apps": {
+        "title": "Apps",
+        "summary": "Booking systems, CRM, and custom software",
+        "description": "We build custom systems to organize appointments, customers, and day-to-day work."
+      },
+      "marketing": {
+        "title": "Marketing",
+        "summary": "Social media, ads, branding, photo, and video",
+        "description": "We help you communicate what your business does and reach people looking for your services."
+      }
+    },
+    "anchors": {
+      "caja": "Register & Sales",
+      "inventario": "Real-Time Inventory",
+      "reportes": "Smart Reporting",
+      "integraciones": "Online Catalog & QR Menu",
+      "planes": "Plans & Pricing",
+      "corporativos": "Corporate Websites",
+      "landing": "Landing Pages",
+      "ecommerce": "Online Stores",
+      "catalogo-whatsapp": "WhatsApp Catalog",
+      "reservas": "Bookings & Appointments",
+      "crm": "Dashboards & CRM",
+      "medida": "Custom Software & Apps",
+      "redes": "Social Media",
+      "seo-ads": "SEO & Google Ads",
+      "branding": "Graphic Design & Branding",
+      "audiovisual": "Photography & Video"
+    },
+    "home": {
+      "linesTitle": "Lumen Solutions",
+      "posPrice": "Plans from Bs 99/month",
+      "posCta": "Explore Lumen POS",
+      "contactCta": "Contact us",
+      "fromStock": "The catalog and menu update directly from Lumen POS inventory.",
+      "contactHeading": "Let’s build your next project",
+      "socialHeading": "Find Us on Social Media",
+      "socialDescription": "See what we’re working on, what’s new, and which projects we’re sharing."
+    },
+    "projects": {
+      "title": "Projects",
+      "heading": "Our Projects",
+      "viewAll": "View all projects",
+      "loading": "Loading project screenshots…",
+      "empty": "There are no project screenshots available yet.",
+      "unavailable": "Project screenshots could not be loaded.",
+      "uncategorized": "Uncategorized",
+      "intro": "Explore screenshots from our published projects and request a quote for a similar solution.",
+      "filterLabel": "Filter projects by category",
+      "all": "All",
+      "emptyCategory": "No screenshots have been published in this category yet.",
+      "descriptionUnavailable": "Ask our team about this project’s outcome.",
+      "visitLink": "Visit site",
+      "visit": "Visit the website for {{title}}",
+      "quote": "Request a similar project",
+      "quoteMessage": "Hi! I’d like a quote for a solution similar to the “{{title}}” project.",
+      "imageAlt": "Interface preview of the {{title}} project"
+    },
+    "modal": {
+      "description": "Choose a service and prepare your inquiry to send on WhatsApp.",
+      "close": "Close quick contact",
+      "service": "Service",
+      "choose": "Select a service",
+      "name": "Name",
+      "phone": "WhatsApp",
+      "message": "Message",
+      "send": "Open message in WhatsApp",
+      "request": "Hi! I'd like a quote for {{service}}.",
+      "quote": "Request a quote",
+      "options": {
+        "pos": "Lumen POS",
+        "web": "Website",
+        "apps": "App / System",
+        "marketing": "Marketing / Social Media",
+        "other": "Other"
+      },
+      "privacyPrefix": "I have read and accept the",
+      "privacyError": "Please accept the Privacy Policy before sending your inquiry.",
+      "spamBlocked": "Please take a moment to review your details before submitting.",
+      "cooldown": "Your inquiry was just prepared. Please wait a few seconds before sending another.",
+      "turnstilePending": "Please complete the anti-spam security check before continuing.",
+      "antiSpamNote": "Form protected against automated spam."
+    },
+    "footer": {
+      "company": "Company",
+      "direct": "Direct contact"
+    },
+    "servicePages": {
+      "web": {
+        "title": "Custom Web Development",
+        "badge": "Custom project · One-time quote"
+      },
+      "apps": {
+        "title": "Custom Apps & Software",
+        "badge": "Custom software · One-time quote"
+      },
+      "marketing": {
+        "title": "Marketing, Design & Visual Production"
+      }
+    },
+    "serviceDetails": {
+      "corporativos": {
+        "title": "Corporate Websites",
+        "description": "Present your business with a professional site that explains what you do, builds trust, and helps customers find you on Google.",
+        "benefits": [
+          "Clear pages for your services and contact details",
+          "Responsive design for mobile and desktop",
+          "A structure built for organic search visibility"
+        ]
+      },
+      "landing": {
+        "title": "Conversion-Focused Landing Pages",
+        "description": "Build a page around one offer and one clear action, such as requesting a quote, booking a call, or signing up.",
+        "benefits": [
+          "Messaging aligned with the campaign",
+          "Clear calls to action and direct contact",
+          "Designed for traffic from ads and mobile devices"
+        ]
+      },
+      "ecommerce": {
+        "title": "Online Stores",
+        "description": "Open a 24/7 sales channel with an easy-to-browse catalog and a clear purchase flow.",
+        "benefits": [
+          "Product categories and individual product pages",
+          "Cart and purchase flow tailored to your business",
+          "Mobile-friendly shopping experience"
+        ]
+      },
+      "catalogo-whatsapp": {
+        "title": "Lightweight WhatsApp Catalog",
+        "description": "Share a link with your products and prices and receive inquiries on WhatsApp. Designed for businesses with simple inventory needs.",
+        "benefits": [
+          "Easy to share through social media and messages",
+          "Direct contact from product pages"
+        ],
+        "posNote": "If you need real-time stock control, we recommend"
+      },
+      "reservas": {
+        "title": "Booking & Appointment Systems",
+        "description": "Organize schedules for clinics, private practices, salons, and professional services with appointments by date and time.",
+        "benefits": [
+          "Availability by provider or service",
+          "Appointment requests and confirmations in one place",
+          "A dashboard to review and reschedule appointments"
+        ]
+      },
+      "crm": {
+        "title": "Internal Dashboards & CRM",
+        "description": "Move from spreadsheets and paper forms to one internal system for customers, tasks, and workflows.",
+        "benefits": [
+          "Customer and opportunity tracking",
+          "Dashboards tailored to your team’s tasks",
+          "Automation for records and repetitive steps"
+        ]
+      },
+      "medida": {
+        "title": "Custom Apps & Software",
+        "description": "Build mobile apps and web systems for special projects, with features shaped around how your team works.",
+        "benefits": [
+          "Web or mobile applications for specific workflows",
+          "Integrations with tools you already use",
+          "Automation and dashboards built for your operation"
+        ]
+      },
+      "redes": {
+        "title": "Social Media Management",
+        "description": "Plan what to publish, create content for your audience, and manage conversations with your community.",
+        "benefits": [
+          "Strategy and publishing calendar",
+          "Content designed for each channel",
+          "Community management and engagement tracking"
+        ]
+      },
+      "seo-ads": {
+        "title": "SEO & Google Ads",
+        "description": "Compete for top results when customers search on Google through organic search and ads focused on relevant queries.",
+        "benefits": [
+          "Page optimization for organic search",
+          "Keyword-driven Google Ads campaigns",
+          "Inquiry and campaign performance tracking"
+        ]
+      },
+      "branding": {
+        "title": "Graphic Design & Branding",
+        "description": "Build a consistent visual identity across your website, social profiles, and sales materials.",
+        "benefits": [
+          "Colors, typography, and visual direction",
+          "Graphic assets for digital and print channels",
+          "Usage guidelines for a consistent brand"
+        ]
+      },
+      "audiovisual": {
+        "title": "Photography & Video",
+        "description": "Create images and videos that clearly show your products, services, and processes on your site and social channels.",
+        "benefits": [
+          "Product and business photography",
+          "Video for campaigns, websites, and social media",
+          "Editing tailored to each channel’s format"
+        ]
+      }
+    },
+    "serviceContact": {
+      "title": "Not sure which option is right for your business?",
+      "description": "Tell us what you need in two minutes and we’ll help you find the right fit."
+    },
+    "demo": {
+      "duration": "Demo · 30 sec",
+      "preview": "Preview",
+      "moreDemos": "More video demos"
+    }
+  },
   "nav": {
     "home": "Home",
     "about": "About Us",
@@ -6,7 +232,8 @@
     "contact": "Contact",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "switchLanguage": "Switch to Spanish"
+    "switchLanguage": "Switch to Spanish",
+    "skipToContent": "Skip to main content"
   },
   "home": {
     "headline": "Illuminating your company's digital path",
@@ -56,45 +283,86 @@
       "certificatesDesc": "We review every delivery before it goes live.",
       "experience": "Years of experience",
       "experienceDesc": "Building software and web platforms."
-    }
+    },
+    "teamAlt": "{{name}}, {{role}} at Lumen"
   },
   "website": {
     "title": "Solutions & Products",
-    "subtitle": "We help businesses digitize sales, bookings, and daily operations with tools built around the way they work.",
-    "solutions": {
-      "videoLabels": {
-        "example": "Visual example",
-        "walkthrough": "How it works"
+    "subtitle": "Choose a ready-to-use point of sale or a project designed around your business.",
+    "jump": {
+      "label": "Jump to a solution",
+      "pos": {
+        "title": "Lumen POS",
+        "description": "Ready-to-use product (Subscription)"
       },
-      "catalogs": {
-        "badge": "Ideal for shops, retailers, and brands",
-        "title": "Web Presence & Catalogs with Ordering",
-        "description": "Showcase your products around the clock in a mobile-friendly catalog. Customers choose what to buy, and you receive organized orders directly in WhatsApp or a web dashboard.",
-        "benefits": [
-          "Product catalog with photos, prices, and categories",
-          "Order items and quantities in one place",
-          "Share your catalog with a link or QR code"
-        ],
-        "cta": "I want a catalog with ordering",
-        "contactMsg": "Hi! I’m interested in a website with a product catalog and ordering through WhatsApp or a web dashboard."
-      },
-      "reservations": {
-        "badge": "Ideal for restaurants, cafés, clinics, and service providers",
-        "title": "Digital Menus & Bookings",
-        "description": "Customers scan a QR code or open a link to browse your interactive menu, reserve a table, or book an appointment in a few steps.",
-        "benefits": [
-          "Menus or service lists customers can browse on their phones",
-          "Easy updates to prices and availability",
-          "Reservations and appointments organized by date and time"
-        ],
-        "cta": "I want a menu or booking system",
-        "contactMsg": "Hi! I’m interested in a digital menu or booking system to manage tables or appointments for my business."
+      "custom": {
+        "title": "Custom Development",
+        "description": "One-off project (Custom quote)"
+      }
+    },
+    "custom": {
+      "badge": "One-off project · Custom quote",
+      "title": "Need something of your own? Custom Web & Software Development",
+      "subtitle": "For businesses that need an online presence, appointment scheduling, or their own software without a point-of-sale system.",
+      "demoPending": "Demo in progress",
+      "services": {
+        "web": {
+          "title": "Websites & Landing Pages",
+          "description": "Build a professional web presence to showcase your services, get found on Google, and turn visits into inquiries.",
+          "benefits": [
+            "Responsive design for phones and computers",
+            "Structure built for search visibility and lead generation",
+            "Optional lightweight catalog for WhatsApp inquiries, without inventory management"
+          ],
+          "cta": "Get a website quote",
+          "contactMsg": "Hi! I'd like a quote for a website or landing page for my business."
+        },
+        "appointments": {
+          "title": "Booking & Appointment Systems",
+          "description": "Scheduling designed for clinics, private practices, salons, and professionals who work by appointment.",
+          "benefits": [
+            "Appointment requests by date and time",
+            "Hours and availability by professional or service",
+            "Dashboard to review, confirm, and reschedule appointments"
+          ],
+          "cta": "Get a booking system quote",
+          "contactMsg": "Hi! I'd like a quote for an appointment booking system to organize my schedule."
+        },
+        "software": {
+          "title": "Custom Software & Apps",
+          "description": "We build software around how you work, from internal tools to mobile applications.",
+          "benefits": [
+            "Internal dashboards tailored to your operations",
+            "Task automation and integrations with your tools",
+            "Web or mobile apps for specific projects"
+          ],
+          "cta": "Get a project quote",
+          "contactMsg": "Hi! I'd like a quote for a custom software or app project."
+        }
       }
     },
     "pos": {
-      "badge": "Lumen POS",
-      "title": "Business Management & Point of Sale",
-      "subtitle": "Manage sales, inventory, and operations from one point-of-sale system that grows with your business.",
+      "badge": "Ready-to-use product · Subscription",
+      "title": "Lumen POS — Business Management & Point of Sale",
+      "previewAlt": "Lumen POS on a laptop showing a clothing catalog and a sales receipt.",
+      "subtitle": "Manage registers, sales, inventory, and reporting from one system. Choose the subscription that fits your business.",
+      "addons": {
+        "title": "Add-ons connected to inventory",
+        "note": "Included with Lumen POS Pro and Enterprise. These modules are sold and managed together with Lumen POS.",
+        "catalog": {
+          "title": "Online Catalog with Ordering",
+          "description": "Connect products, prices, and orders to inventory to avoid entering data twice."
+        },
+        "menu": {
+          "title": "Digital QR Menu",
+          "description": "Keep your menu up to date as availability changes at checkout and in stock."
+        },
+        "included": "Online Catalog with Ordering + Digital QR Menu connected to inventory",
+        "upgrade": "Online Catalog and Digital QR Menu available starting with Pro.",
+        "flowStart": "Update one price at the register",
+        "flowEnd": "The price updates automatically in",
+        "proIncluded": "+ Includes integrated Online Catalog with Ordering and Digital QR Menu"
+      },
       "billing": {
         "label": "Billing period",
         "monthly": "Monthly",
@@ -111,21 +379,21 @@
       "contactMsg": "I want to book my free trial for Lumen POS",
       "plans": {
         "standard": {
-          "desc": "Ideal for small businesses starting out and needing control.",
-          "f1": "Point of Sale (POS) Module",
-          "f2": "Basic inventory management",
+          "desc": "Ideal for new shops or a single register",
+          "f1": "Register, point of sale, and sales tracking",
+          "f2": "Basic inventory tracking and reports",
           "f3": "1 Active user",
           "f4": "Standard support"
         },
         "pro": {
-          "desc": "Advanced features for growing businesses looking to scale.",
+          "desc": "Ideal for restaurants, cafés, and shops that sell online",
           "f1": "Everything in Standard plan",
           "f2": "Advanced reports & analytics",
           "f3": "Up to 5 users",
           "f4": "Priority support"
         },
         "enterprise": {
-          "desc": "Comprehensive solution for large operations with multiple branches.",
+          "desc": "Ideal for growing businesses or multiple locations",
           "f1": "Everything in Pro plan",
           "f2": "Multi-branch management",
           "f3": "Unlimited users",
@@ -145,7 +413,8 @@
           "title": "Smart Reporting",
           "description": "Clear metrics to guide business decisions."
         }
-      }
+      },
+      "seePlans": "See plans & pricing"
     },
     "showcase": {
       "seeDetails": "View details"
@@ -190,6 +459,201 @@
     "ctaDesc": "Tell us your idea and we'll help you make it real.",
     "ctaButton": "Get in touch",
     "rights": "All rights reserved.",
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "legal": "Legal Notice",
+    "privacy": "Privacy Policy",
+    "cookies": "Cookie Policy",
+    "cookieSettings": "Cookie settings"
+  },
+  "seo": {
+    "homeTitle": "Lumen | Software & Web Studio — Custom Web, Apps & Lumen POS",
+    "homeDescription": "Software and web development studio in Santa Cruz de la Sierra, Bolivia. We build custom websites, web apps, Lumen POS, and digital marketing.",
+    "posTitle": "Lumen POS — Point of Sale, Inventory & Online Catalog | Lumen",
+    "posDescription": "Point-of-sale system, cash register control, real-time inventory, online catalog, and digital QR menu for businesses. Plans from Bs 99/month.",
+    "projectsTitle": "Published Projects — Software & Web Portfolio | Lumen",
+    "projectsDescription": "Explore real projects built by Lumen: web platforms, clinical systems, educational portals, and custom applications."
+  },
+  "whatsappFloat": {
+    "label": "WhatsApp",
+    "ariaLabel": "Chat with Lumen on WhatsApp",
+    "messages": {
+      "default": "Hi Lumen! I'd like to talk about a digital project for my business.",
+      "pos": "Hi Lumen! I'd like details and a free trial for Lumen POS.",
+      "web": "Hi Lumen! I'd like a quote for a website or online store.",
+      "apps": "Hi Lumen! I'd like a quote for a custom app or software system.",
+      "marketing": "Hi Lumen! I'd like a quote for digital marketing or branding.",
+      "projects": "Hi Lumen! I saw your portfolio projects and would like a quote."
+    }
+  },
+  "cookies": {
+    "bannerLabel": "Cookie notice",
+    "bannerTitle": "We use cookies and local storage",
+    "bannerText": "We use essential cookies and optional analytics only with your consent. Read our",
+    "policyLink": "Cookie Policy",
+    "acceptAll": "Accept all",
+    "necessaryOnly": "Necessary only",
+    "close": "Close cookie notice"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has been moved. Go back home or explore our solutions.",
+    "goHome": "Go to Home",
+    "goBack": "Go back",
+    "quickLinks": "Main sections"
+  },
+  "legal": {
+    "badge": "Legal information",
+    "lastUpdated": "Last updated",
+    "contactBoxTitle": "Questions about this policy?",
+    "contactBoxText": "Reach out to us directly at",
+    "relatedNav": "Legal pages",
+    "legal": {
+      "title": "Legal Notice",
+      "metaDescription": "Legal notice and terms of use for Lumen — Software & Web Studio in Santa Cruz de la Sierra, Bolivia.",
+      "intro": "In accordance with digital transparency best practices, below you will find the identifying information and terms of use for this website.",
+      "sections": [
+        {
+          "heading": "1. Website Owner",
+          "items": [
+            "Brand name: {{brand}}",
+            "Founding team: {{representatives}}",
+            "Location: {{location}}",
+            "Contact email: {{email}}",
+            "Phone / WhatsApp: {{phone}}",
+            "Website: {{siteUrl}}"
+          ]
+        },
+        {
+          "heading": "2. Purpose and Terms of Access",
+          "paragraphs": [
+            "This website provides informational and commercial details about web development, custom software, digital marketing, and the Lumen POS platform offered by Lumen.",
+            "Accessing and browsing this website implies acceptance of these terms. Users agree to use the site content and contact channels lawfully."
+          ]
+        },
+        {
+          "heading": "3. Intellectual Property",
+          "paragraphs": [
+            "All content on this website—including copy, logos, the Lumen brand, visual designs, demo videos, screenshots, and source code—is owned by Lumen or used with authorization and may not be reproduced commercially without prior permission."
+          ]
+        },
+        {
+          "heading": "4. External Links and Liability",
+          "paragraphs": [
+            "This website may link to third-party platforms (such as WhatsApp, GitHub, LinkedIn, Instagram, TikTok, or live project demos). Lumen is not responsible for the content or privacy practices of external sites.",
+            "Lumen takes reasonable steps to ensure availability, security, and accuracy, but cannot guarantee uninterrupted operation beyond its control."
+          ]
+        },
+        {
+          "heading": "5. Governing Law",
+          "paragraphs": [
+            "These terms are governed by the applicable laws of the Plurinational State of Bolivia. Any concern may be addressed amicably through our direct support channels."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "metaDescription": "Privacy Policy for Lumen — Software & Web Studio. Learn how we handle contact inquiries and protect your personal data.",
+      "intro": "At Lumen we respect your privacy. This policy explains what data we handle when you browse our site or contact us, why we use it, and what rights you have.",
+      "sections": [
+        {
+          "heading": "1. Data Controller",
+          "paragraphs": [
+            "The data controller for this website is {{brand}} ({{representatives}}), based in {{location}}. You can email us at {{email}} for any privacy-related inquiry."
+          ]
+        },
+        {
+          "heading": "2. Information We Collect",
+          "items": [
+            "Contact details you voluntarily share when requesting a quote: name, WhatsApp number, email, selected service, and message.",
+            "Technical browser preferences: selected interface language and cookie consent choice.",
+            "Aggregated traffic and performance metrics (only when you accept analytics cookies, or via cookieless Cloudflare Web Analytics)."
+          ]
+        },
+        {
+          "heading": "3. Purpose and Legal Basis",
+          "paragraphs": [
+            "We use your information strictly to answer inquiries, prepare project quotes, schedule Lumen POS free trials, and deliver contracted services. We never sell your personal data.",
+            "Processing is based on your explicit consent when contacting us or accepting optional cookies, as well as handling pre-contractual requests."
+          ]
+        },
+        {
+          "heading": "4. Third-Party Infrastructure",
+          "items": [
+            "Cloudflare Pages: web hosting, global CDN delivery, security headers, and HTTPS encryption.",
+            "WhatsApp (Meta): messaging channel voluntarily opened by the user to send an inquiry.",
+            "Google Analytics 4 (optional): activated only if you explicitly grant consent in the cookie banner."
+          ]
+        },
+        {
+          "heading": "5. Retention and Your Rights",
+          "paragraphs": [
+            "We keep your details only as long as needed to respond to your request or comply with legal duties. You may request access, correction, or deletion of your personal data at any time by writing to {{email}}."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "title": "Cookie Policy",
+      "metaDescription": "Details about the cookies and local storage used on Lumen's website and how to manage or withdraw consent.",
+      "intro": "Cookies and local storage are small pieces of data saved by your browser to remember preferences or measure site performance. We never activate analytics cookies without your consent.",
+      "sections": [
+        {
+          "heading": "1. Categories Used",
+          "items": [
+            "Necessary / technical: required to remember your chosen language (Spanish or English) and store your consent choice.",
+            "Optional analytics: helps us understand which pages and services are most useful. Activated only if you click “Accept all”."
+          ]
+        },
+        {
+          "heading": "2. Browser Controls",
+          "paragraphs": [
+            "In addition to the preference panel below, you can clear or block cookies anytime from your browser settings (Chrome, Safari, Firefox, or Edge)."
+          ]
+        }
+      ],
+      "table": {
+        "heading": "Storage and Cookie Details",
+        "caption": "List of local storage keys and cookies used on the Lumen website",
+        "name": "Name",
+        "category": "Category",
+        "purpose": "Purpose",
+        "duration": "Duration",
+        "rows": [
+          {
+            "name": "i18nextLng",
+            "category": "Necessary (localStorage)",
+            "purpose": "Remembers your preferred interface language (ES / EN).",
+            "duration": "Persistent"
+          },
+          {
+            "name": "lumen_cookie_consent",
+            "category": "Necessary (localStorage)",
+            "purpose": "Stores your choice regarding optional analytics cookies.",
+            "duration": "Persistent"
+          },
+          {
+            "name": "_ga / _ga_*",
+            "category": "Optional Analytics (GA4)",
+            "purpose": "Aggregated page-view and conversion tracking (consent only).",
+            "duration": "Up to 13 months"
+          },
+          {
+            "name": "Cloudflare Web Analytics",
+            "category": "Cookieless Telemetry",
+            "purpose": "Measures page speed and aggregate traffic without storing cookies.",
+            "duration": "No cookie"
+          }
+        ]
+      },
+      "preferences": {
+        "title": "Manage Your Preferences",
+        "statusLabel": "Current status:",
+        "undecided": "Not set yet (necessary only active)",
+        "accepted": "All cookies accepted (necessary + analytics)",
+        "necessaryOnly": "Necessary cookies only",
+        "saved": "Your preferences have been saved."
+      }
+    }
   }
 }

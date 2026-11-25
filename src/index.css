@@ -5,6 +5,7 @@
 @layer base {
   html {
     @apply font-sans;
+    color-scheme: light;
   }
 }
 
@@ -12,20 +13,109 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  scroll-behavior: smooth;
   scrollbar-width: thin;
   scrollbar-color: rgba(15, 23, 42, 0.25) rgba(15, 23, 42, 0.05);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   background: #FFFFFF;
-  scroll-behavior: smooth !important;
 }
 
 #root {
   isolation: isolate;
+}
+
+.field-validate:user-invalid {
+  border-color: #b91c1c;
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(20, 21, 23, 0.68);
+}
+
+dialog[open] {
+  display: flex;
+}
+
+@media (forced-colors: active) {
+  :where(a:any-link, button, input, select, textarea):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+.hero-brand-enter {
+  animation: hero-brand-enter 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (width < 768px) {
+  .hero-layout {
+    min-height: calc(100svh - 71px);
+    height: auto;
+  }
+
+  .hero-layout > figure {
+    min-height: 0;
+    max-height: 46svh;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-star-pulse {
+    animation: hero-star-pulse 3.8s ease-in-out infinite;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-star-turn {
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-wordmark:hover .hero-star-turn {
+    transform: rotate(90deg);
+  }
+}
+
+@keyframes hero-star-pulse {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(12deg) scale(1.12);
+  }
+}
+
+@keyframes hero-brand-enter {
+  from {
+    opacity: 0.82;
+    translate: 0 8px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-brand-enter {
+    animation: none;
+  }
 }
 
 @keyframes blob {
@@ -73,17 +163,12 @@ body {
   background: rgba(15, 23, 42, 0.4);
 }
 
-/* When scrollbar is in active/clicked state */
 ::-webkit-scrollbar-thumb:active {
   background: rgba(15, 23, 42, 0.5);
 }
 
 ::-webkit-scrollbar-corner {
   background: transparent;
-}
-
-[data-aos] {
-  will-change: transform, opacity !important;
 }
 
 @keyframes shine {

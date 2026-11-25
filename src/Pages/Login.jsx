@@ -1,111 +1,183 @@
-import { useState } from 'react'
-import { supabase } from "../supabase";
-import { useNavigate } from 'react-router-dom'
-import { Mail, Lock, LogIn, Sparkles, Eye, EyeOff } from 'lucide-react'
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { AlertCircle, ArrowLeft, Eye, EyeOff, Lock, LogIn, Mail } from "lucide-react";
+import SeoHead from "../components/SeoHead";
+import { isSupabaseConfigured, supabase } from "../supabase";
 
 export default function Login() {
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
-  const [loading, setLoading] = useState(false)
-  const [showPassword, setShowPassword] = useState(false)
-  const navigate = useNavigate()
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const navigate = useNavigate();
 
-  const handleLogin = async (e) => {
-    e.preventDefault()
-    setLoading(true)
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) { alert(error.message); setLoading(false); return }
+  const handleLogin = async (event) => {
+    event.preventDefault();
+    setErrorMessage("");
 
-    const { data: profile } = await supabase
-      .from('profiles').select('role').eq('id', data.user.id).single()
-
-    if (profile?.role !== 'admin') {
-      alert('Access denied')
-      await supabase.auth.signOut()
-      setLoading(false)
-      return
+    if (!isSupabaseConfigured || !supabase) {
+      setErrorMessage(
+        "Supabase aún no está conectado. Configura VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY en tu archivo .env o en Cloudflare Pages."
+      );
+      return;
     }
-    navigate('/dashboard')
-  }
+
+    setLoading(true);
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) {
+        setErrorMessage(error.message || "Credenciales incorrectas.");
+        setLoading(false);
+        return;
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .single();
+
+      if (profileError || profile?.role !== "admin") {
+        setErrorMessage("Tu usuario no tiene permisos de administrador (role = 'admin' en public.profiles).");
+        await supabase.auth.signOut();
+        setLoading(false);
+        return;
+      }
+
+      navigate("/dashboard");
+    } catch (err) {
+      setErrorMessage(err?.message || "No se pudo iniciar sesión.");
+      setLoading(false);
+    }
+  };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-md">
-        <div className="relative group">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-neutral-600 to-neutral-400 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-700" />
-          <div className="relative bg-white/5 backdrop-blur-xl border border-white/15 rounded-2xl p-8 space-y-7">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[#141517] px-4 py-12 text-lumen-snow">
+      <SeoHead title="Acceso Admin | Lumen" description="Panel de administración de Lumen." noindex />
 
-            {/* Header */}
-            <div className="text-center space-y-3">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-500/15 border border-neutral-500/25">
-                <Sparkles className="w-3.5 h-3.5 text-neutral-400" />
-                <span className="text-neutral-300 text-xs font-medium">Admin Portal</span>
+      <div className="w-full max-w-md space-y-5">
+        <Link
+          to="/"
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg text-sm font-semibold text-lumen-snow/80 underline-offset-4 hover:text-lumen-lime hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-lime"
+        >
+          <ArrowLeft aria-hidden="true" className="size-4" />
+          Volver al sitio
+        </Link>
+
+        <div className="rounded-3xl border border-white/15 bg-[#1B1E22] p-7 shadow-2xl sm:p-8">
+          <div className="text-center">
+            <div className="mx-auto grid size-12 place-items-center rounded-2xl bg-[#141517] ring-1 ring-lumen-lime/40">
+              <img
+                src="/lumen-star.png"
+                alt=""
+                width="26"
+                height="26"
+                className="size-6 object-contain invert"
+              />
+            </div>
+            <p className="mt-4 text-xs font-bold uppercase tracking-widest text-lumen-lime">
+              Panel de Lumen
+            </p>
+            <h1 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-white">
+              Iniciar sesión
+            </h1>
+            <p className="mt-1.5 text-sm text-lumen-snow/75">
+              Administra proyectos y videos por apartado
+            </p>
+          </div>
+
+          {!isSupabaseConfigured && (
+            <div
+              role="status"
+              className="mt-6 rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4 text-xs leading-relaxed text-amber-100"
+            >
+              <p className="font-bold text-amber-300">Supabase todavía no está conectado</p>
+              <p className="mt-1">
+                Agrega <code className="font-mono">VITE_SUPABASE_URL</code> y{" "}
+                <code className="font-mono">VITE_SUPABASE_ANON_KEY</code> en <code className="font-mono">.env</code>{" "}
+                (y en Cloudflare Pages), ejecuta <code className="font-mono">supabase/schema.sql</code> y reinicia el servidor.
+              </p>
+            </div>
+          )}
+
+          <form onSubmit={handleLogin} className="mt-6 space-y-4">
+            <div className="space-y-1.5">
+              <label htmlFor="admin-email" className="block text-xs font-semibold uppercase tracking-wider text-lumen-snow/85">
+                Correo electrónico
+              </label>
+              <div className="flex min-h-12 items-center rounded-xl border border-white/25 bg-[#141517] transition-colors focus-within:border-lumen-lime">
+                <Mail aria-hidden="true" className="ml-3.5 size-4 shrink-0 text-lumen-snow/60" />
+                <input
+                  id="admin-email"
+                  name="email"
+                  type="email"
+                  autoComplete="username"
+                  placeholder="hola@1lumen.dev"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                  required
+                  className="w-full bg-transparent px-3 py-3 text-base text-white placeholder:text-lumen-snow/45 outline-none"
+                />
               </div>
-              <h1 className="text-3xl font-bold text-white">Welcome Back</h1>
-              <p className="text-gray-400 text-sm">Sign in to manage your website</p>
             </div>
 
-            {/* Form */}
-            <form onSubmit={handleLogin} className="space-y-4">
-              <div className="space-y-1.5">
-                <label className="text-xs text-gray-400 uppercase tracking-wider">Email</label>
-                <div className="flex items-center bg-white/8 border border-white/15 rounded-xl overflow-hidden focus-within:border-neutral-500/60 transition-colors">
-                  <Mail className="w-4 h-4 text-gray-500 ml-4 shrink-0" />
-                  <input
-                    type="email"
-                    placeholder="admin@example.com"
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    required
-                    className="w-full bg-transparent px-3 py-3 text-gray-100 placeholder-gray-500 text-sm outline-none"
-                  />
-                </div>
+            <div className="space-y-1.5">
+              <label htmlFor="admin-password" className="block text-xs font-semibold uppercase tracking-wider text-lumen-snow/85">
+                Contraseña
+              </label>
+              <div className="flex min-h-12 items-center rounded-xl border border-white/25 bg-[#141517] transition-colors focus-within:border-lumen-lime">
+                <Lock aria-hidden="true" className="ml-3.5 size-4 shrink-0 text-lumen-snow/60" />
+                <input
+                  id="admin-password"
+                  name="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="current-password"
+                  placeholder="••••••••"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  required
+                  className="w-full bg-transparent px-3 py-3 text-base text-white placeholder:text-lumen-snow/45 outline-none"
+                />
+                <button
+                  type="button"
+                  aria-label={showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}
+                  aria-pressed={showPassword}
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  className="mr-2 grid size-9 shrink-0 place-items-center rounded-lg text-lumen-snow/70 hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-lumen-lime"
+                >
+                  {showPassword ? <EyeOff aria-hidden="true" className="size-4" /> : <Eye aria-hidden="true" className="size-4" />}
+                </button>
               </div>
+            </div>
 
-              <div className="space-y-1.5">
-                <label className="text-xs text-gray-400 uppercase tracking-wider">Password</label>
-                <div className="flex items-center bg-white/8 border border-white/15 rounded-xl overflow-hidden focus-within:border-neutral-500/60 transition-colors">
-                  <Lock className="w-4 h-4 text-gray-500 ml-4 shrink-0" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder="••••••••"
-                    value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    required
-                    className="w-full bg-transparent px-3 py-3 text-gray-100 placeholder-gray-500 text-sm outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(prev => !prev)}
-                    className="mr-4 shrink-0 text-gray-500 hover:text-gray-300 transition-colors"
-                  >
-                    {showPassword ? (
-                      <EyeOff className="w-4 h-4" />
-                    ) : (
-                      <Eye className="w-4 h-4" />
-                    )}
-                  </button>
-                </div>
-              </div>
+            {errorMessage && (
+              <p
+                role="alert"
+                className="flex items-start gap-2 rounded-xl border border-red-400/40 bg-red-500/15 px-3.5 py-2.5 text-xs font-medium leading-relaxed text-red-100"
+              >
+                <AlertCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-red-300" />
+                <span>{errorMessage}</span>
+              </p>
+            )}
 
-              <button type="submit" disabled={loading} className="relative group/btn w-full mt-1">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-neutral-500 to-neutral-300 rounded-xl opacity-70 blur group-hover/btn:opacity-100 transition duration-300" />
-                <div className="relative h-11 bg-black rounded-xl border border-white/10 flex items-center justify-center gap-2 overflow-hidden">
-                  <div className="absolute inset-0 scale-x-0 group-hover/btn:scale-x-100 origin-left transition-transform duration-500 bg-gradient-to-r from-neutral-400/20 to-neutral-200/20" />
-                  {loading ? (
-                    <div className="w-5 h-5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
-                  ) : (
-                    <>
-                      <span className="relative text-sm font-medium text-white">Sign In</span>
-                      <LogIn className="relative w-4 h-4 text-white group-hover/btn:translate-x-1 transition-transform duration-300" />
-                    </>
-                  )}
-                </div>
-              </button>
-            </form>
-          </div>
+            <button
+              type="submit"
+              disabled={loading}
+              className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-lumen-lime px-4 py-3 text-sm font-bold text-lumen-dark transition-colors hover:bg-white disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-lime"
+            >
+              {loading ? (
+                <span>Ingresando…</span>
+              ) : (
+                <>
+                  <span>Entrar al panel</span>
+                  <LogIn aria-hidden="true" className="size-4" />
+                </>
+              )}
+            </button>
+          </form>
         </div>
       </div>
-    </div>
-  )
+    </main>
+  );
 }

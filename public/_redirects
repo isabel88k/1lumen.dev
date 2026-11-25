@@ -1,0 +1,12 @@
+/lumen-pos /index.html 200
+/web /index.html 200
+/apps /index.html 200
+/marketing /index.html 200
+/proyectos /index.html 200
+/project/* /index.html 200
+/aviso-legal /index.html 200
+/privacidad /index.html 200
+/cookies /index.html 200
+/login /index.html 200
+/dashboard /index.html 200
+/dashboard/* /index.html 200

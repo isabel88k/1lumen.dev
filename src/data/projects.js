@@ -1,0 +1,33 @@
+export const projects = [
+  {
+    id: "triamedic",
+    title: "Triamedic",
+    category: "pos",
+    description: "Organiza el registro, la priorización y el seguimiento de pacientes desde un solo lugar para que el equipo clínico pueda atender primero los casos más urgentes.",
+    image: "/proyectos/triamedic.webp",
+    repoUrl: "https://github.com/1Benji-1/triamedic-web",
+    techStack: ["Django", "PostgreSQL"],
+    features: ["Registro de pacientes", "Clasificación por prioridad", "Historial clínico"],
+  },
+  {
+    id: "semillero-academico",
+    title: "Semillero Académico",
+    category: "web",
+    description: "Portal gratuito para estudiantes de la FICCT. Reúne materiales por semestre, simuladores de examen y un creador de horarios con descarga en PDF.",
+    image: "/proyectos/semillero-academico.webp",
+    liveUrl: "https://semillero-academico.vercel.app/",
+    repoUrl: "https://github.com/1Benji-1/semillero-academico",
+    techStack: ["HTML", "CSS", "JavaScript", "KaTeX"],
+    features: ["Recursos por semestre", "Simuladores de examen", "Creador de horarios"],
+  },
+  {
+    id: "spacezero",
+    title: "SpaceZero — Misión Rescate",
+    category: "web",
+    description: "Aventura educativa en la que niños de 8 a 13 años resuelven misiones en Marte y aprenden sobre el agua, la energía y la exploración espacial.",
+    image: "/proyectos/spacezero.webp",
+    repoUrl: "https://github.com/isabel88k/SpaceZero",
+    techStack: ["Next.js", "React", "Canvas"],
+    features: ["Misiones interactivas", "Datos de NASA con contexto educativo", "Medallas y diploma del juego"],
+  },
+];

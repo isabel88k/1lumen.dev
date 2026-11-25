@@ -1,135 +1,152 @@
-import { useState } from 'react'
-import { Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { supabase } from '../supabase'
-import Projects from './dashboard/Projects'
-import Certificates from './dashboard/Certificates'
-import Comments from './dashboard/Comments'
-import { FolderGit2, Award, MessageSquare, LogOut, LayoutDashboard, Menu } from 'lucide-react'
+import { useState } from "react";
+import { Routes, Route, Link, Navigate, useLocation, useNavigate } from "react-router-dom";
+import { ExternalLink, Film, FolderGit2, LogOut, Menu, X } from "lucide-react";
+import SeoHead from "../components/SeoHead";
+import { supabase } from "../supabase";
+import Projects from "./dashboard/Projects";
+import ServiceVideos from "./dashboard/ServiceVideos";
 
 const NAV_ITEMS = [
-  { to: 'projects', label: 'Projects', icon: FolderGit2 },
-  { to: 'certificates', label: 'Certificates', icon: Award },
-  { to: 'comments', label: 'Comments', icon: MessageSquare },
-]
+  { to: "projects", label: "Proyectos", icon: FolderGit2 },
+  { to: "videos", label: "Videos por apartado", icon: Film },
+];
 
 export default function Dashboard() {
-  const location = useLocation()
-  const navigate = useNavigate()
-  const [sidebarOpen, setSidebarOpen] = useState(false)
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   const handleLogout = async () => {
-    await supabase.auth.signOut()
-    navigate('/login')
-  }
+    if (supabase) await supabase.auth.signOut();
+    navigate("/login");
+  };
 
-  const SidebarContent = () => (
-    <div className="flex flex-col h-full p-5 gap-6">
-      {/* Logo */}
-      <div className="flex items-center gap-3 px-1 shrink-0">
-        <div className="relative">
-          <div className="absolute -inset-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] rounded-xl blur opacity-50" />
-          <div className="relative w-9 h-9 bg-[#030014] rounded-xl border border-white/15 flex items-center justify-center">
-            <LayoutDashboard className="w-4 h-4 text-indigo-400" />
+  const renderSidebar = () => (
+    <div className="flex h-full flex-col gap-6 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-lumen-lime text-lumen-dark">
+            <img src="/lumen-star.png" alt="" width="22" height="22" className="size-5 object-contain" />
+          </div>
+          <div>
+            <p className="font-display text-sm font-extrabold text-white">Panel Lumen</p>
+            <p className="text-xs text-lumen-snow/70">Gestor de contenido</p>
           </div>
         </div>
-        <div>
-          <p className="text-sm font-semibold text-white">Dashboard</p>
-          <p className="text-xs text-gray-500">Admin Panel</p>
-        </div>
+        <button
+          type="button"
+          aria-label="Cerrar menú lateral"
+          onClick={() => setSidebarOpen(false)}
+          className="grid size-9 place-items-center rounded-lg text-lumen-snow/80 hover:bg-white/10 lg:hidden"
+        >
+          <X aria-hidden="true" className="size-4" />
+        </button>
       </div>
 
-      {/* Badge */}
-      <div className="shrink-0 px-3 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
-        <span className="text-indigo-300 text-xs font-medium">Website Manager</span>
-      </div>
-
-      {/* Nav */}
-      <nav className="flex flex-col gap-1 flex-1 min-h-0">
-        <p className="text-[10px] text-gray-600 uppercase tracking-widest px-3 mb-2 shrink-0">Menu</p>
+      <nav aria-label="Navegación del panel" className="flex flex-1 flex-col gap-1.5">
+        <p className="mb-1 px-3 text-[11px] font-bold uppercase tracking-widest text-lumen-snow/55">
+          Secciones
+        </p>
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
-          const active = location.pathname.includes(to)
+          const active = location.pathname.includes(`/dashboard/${to}`);
           return (
             <Link
               key={to}
               to={to}
+              aria-current={active ? "page" : undefined}
               onClick={() => setSidebarOpen(false)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 text-sm font-medium shrink-0 ${
+              className={`flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-lime ${
                 active
-                  ? 'bg-gradient-to-r from-indigo-500/20 to-purple-500/15 border border-indigo-500/30 text-white'
-                  : 'text-gray-400 hover:text-gray-200 hover:bg-white/5 border border-transparent'
+                  ? "bg-lumen-lime text-lumen-dark"
+                  : "text-lumen-snow/85 hover:bg-white/10 hover:text-white"
               }`}
             >
-              <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-indigo-400' : ''}`} />
-              {label}
-              {active && <span className="ml-auto w-1.5 h-1.5 rounded-full bg-indigo-400" />}
+              <Icon aria-hidden="true" className="size-4 shrink-0" />
+              <span>{label}</span>
             </Link>
-          )
+          );
         })}
       </nav>
 
-      {/* Logout */}
-      <button
-        onClick={handleLogout}
-        className="shrink-0 flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-500 hover:text-red-400 hover:bg-red-500/5 border border-transparent hover:border-red-500/15 transition-all duration-200 text-sm"
-      >
-        <LogOut className="w-4 h-4 shrink-0" />
-        Sign Out
-      </button>
+      <div className="space-y-2 border-t border-white/10 pt-4">
+        <Link
+          to="/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-h-10 items-center gap-2.5 rounded-xl px-3.5 py-2 text-sm font-medium text-lumen-snow/80 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-lumen-lime"
+        >
+          <ExternalLink aria-hidden="true" className="size-4 shrink-0" />
+          <span>Ver sitio público</span>
+        </Link>
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="flex min-h-10 w-full items-center gap-2.5 rounded-xl px-3.5 py-2 text-left text-sm font-medium text-red-300 transition-colors hover:bg-red-500/15 hover:text-red-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-lumen-lime"
+        >
+          <LogOut aria-hidden="true" className="size-4 shrink-0" />
+          <span>Cerrar sesión</span>
+        </button>
+      </div>
     </div>
-  )
+  );
 
   return (
-    // Kunci: TIDAK pakai overflow-hidden di sini supaya scrollbar main bisa diklik
-    <div className="flex text-white" style={{ height: '100dvh' }}>
-      {/* Mobile overlay */}
+    <div className="flex min-h-dvh bg-lumen-snow text-lumen-dark">
+      <SeoHead title="Panel Admin | Lumen" description="Panel administrativo de Lumen." noindex />
+
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-20 bg-black/60 lg:hidden"
+          aria-hidden="true"
+          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
 
-      {/* Sidebar - desktop: sticky, tinggi 100dvh */}
-      <aside
-        className="hidden lg:flex w-60 shrink-0 flex-col border-r border-white/8 bg-white/3 backdrop-blur-xl"
-        style={{ height: '100dvh', position: 'sticky', top: 0 }}
-      >
-        <SidebarContent />
+      <aside className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col bg-[#141517] text-lumen-snow lg:flex">
+        {renderSidebar()}
       </aside>
 
-      {/* Sidebar - mobile drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 w-60 flex flex-col border-r border-white/8 bg-[#0a0a1a] backdrop-blur-xl transition-transform duration-300 lg:hidden ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        aria-label="Menú lateral móvil"
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-[#141517] text-lumen-snow transition-transform duration-200 lg:hidden ${
+          sidebarOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <SidebarContent />
+        {renderSidebar()}
       </aside>
 
-      {/* Main area */}
-      <div className="flex-1 flex flex-col min-w-0 min-h-0">
-        {/* Mobile topbar */}
-        <div className="lg:hidden flex items-center gap-3 px-4 py-3 border-b border-white/8 bg-white/3 backdrop-blur-xl shrink-0">
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-lumen-ice bg-white px-4 py-3 lg:hidden">
           <button
+            type="button"
+            aria-label="Abrir menú del panel"
+            aria-expanded={sidebarOpen}
             onClick={() => setSidebarOpen(true)}
-            className="p-2 rounded-lg border border-white/10 text-gray-400 hover:text-white transition-colors"
+            className="grid size-10 place-items-center rounded-xl border border-[#738291] bg-lumen-snow text-lumen-dark"
           >
-            <Menu className="w-4 h-4" />
+            <Menu aria-hidden="true" className="size-5" />
           </button>
-          <span className="text-sm font-medium text-white">Dashboard</span>
-        </div>
+          <span className="font-display text-sm font-extrabold">Panel Lumen</span>
+          <Link
+            to="/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-lumen-ice px-2.5 py-1.5 text-xs font-semibold text-lumen-dark"
+          >
+            Sitio
+            <ExternalLink aria-hidden="true" className="size-3.5" />
+          </Link>
+        </header>
 
-        {/* Hanya main yang overflow-y-auto — scrollbar bisa diklik normal */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-6xl flex-1 p-4 sm:p-6 lg:p-8">
           <Routes>
             <Route index element={<Navigate to="projects" replace />} />
             <Route path="projects" element={<Projects />} />
-            <Route path="certificates" element={<Certificates />} />
-            <Route path="comments" element={<Comments />} />
+            <Route path="videos" element={<ServiceVideos />} />
+            <Route path="*" element={<Navigate to="projects" replace />} />
           </Routes>
         </main>
       </div>
     </div>
-  )
+  );
 }
