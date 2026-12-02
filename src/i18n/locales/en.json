@@ -7,7 +7,7 @@
     "lines": {
       "pos": {
         "title": "Lumen POS",
-        "summary": "Ready to use · from Bs 99/month"
+        "summary": "Ready to use · from Bs 69/month"
       },
       "web": {
         "title": "Web",
@@ -44,7 +44,7 @@
     },
     "home": {
       "linesTitle": "Lumen Solutions",
-      "posPrice": "Plans from Bs 99/month",
+      "posPrice": "Plans from Bs 69/month",
       "posCta": "Explore Lumen POS",
       "contactCta": "Contact us",
       "fromStock": "The catalog and menu update directly from Lumen POS inventory.",
@@ -375,9 +375,15 @@
         "label": "Billing period",
         "monthly": "Monthly",
         "quarterly": "Quarterly",
+        "quarterlySublabel": "3 months",
         "annual": "Annual",
-        "save15": "Save 15%",
-        "save25": "Save 25%",
+        "annualBadge": "2 months free · -16.7%",
+        "unitMonthly": "/ month",
+        "unitQuarterly": "total",
+        "unitAnnual": "/ year",
+        "perMonthShort": "/mo",
+        "saveAmount": "Save Bs {{amount}}",
+        "saveAmountPercent": "Save Bs {{amount}} · -{{percent}}%",
         "billedMonthly": "Billed monthly",
         "billedQuarterly": "Billed quarterly",
         "billedAnnually": "Billed annually"
@@ -385,8 +391,10 @@
       "popular": "Most Popular",
       "cta": "Book my free trial",
       "contactMsg": "I want to book my free trial for Lumen POS",
+      "planContactMsg": "Hi! I want to book my free trial for Lumen POS — {{plan}} plan ({{period}}: {{price}}).",
       "plans": {
-        "standard": {
+        "basic": {
+          "name": "Basic",
           "desc": "Ideal for new shops or a single register",
           "f1": "Register, point of sale, and sales tracking",
           "f2": "Basic inventory tracking and reports",
@@ -394,13 +402,15 @@
           "f4": "Standard support"
         },
         "pro": {
+          "name": "Pro",
           "desc": "Ideal for restaurants, cafés, and shops that sell online",
-          "f1": "Everything in Standard plan",
+          "f1": "Everything in Basic plan",
           "f2": "Advanced reports & analytics",
           "f3": "Up to 5 users",
           "f4": "Priority support"
         },
         "enterprise": {
+          "name": "Enterprise",
           "desc": "Ideal for growing businesses or multiple locations",
           "f1": "Everything in Pro plan",
           "f2": "Multi-branch management",
@@ -477,7 +487,7 @@
     "homeTitle": "Lumen | Software & Web Studio — Custom Web, Apps & Lumen POS",
     "homeDescription": "Software and web development studio in Santa Cruz de la Sierra, Bolivia. We build custom websites, web apps, Lumen POS, and digital marketing.",
     "posTitle": "Lumen POS — Point of Sale, Inventory & Online Catalog | Lumen",
-    "posDescription": "Point-of-sale system, cash register control, real-time inventory, online catalog, and digital QR menu for businesses. Plans from Bs 99/month.",
+    "posDescription": "Point-of-sale system, cash register control, real-time inventory, online catalog, and digital QR menu for businesses. Plans from Bs 69/month.",
     "projectsTitle": "Published Projects — Software & Web Portfolio | Lumen",
     "projectsDescription": "Explore real projects built by Lumen: web platforms, clinical systems, educational portals, and custom applications."
   },

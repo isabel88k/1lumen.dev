@@ -37,44 +37,63 @@ const POS_ADDONS = [
 ];
 
 const POS_BILLING_PERIODS = [
-  { key: "monthly", billedKey: "billedMonthly" },
-  { key: "quarterly", billedKey: "billedQuarterly", discountKey: "save15" },
-  { key: "annual", billedKey: "billedAnnually", discountKey: "save25" },
+  { key: "monthly", billedKey: "billedMonthly", unitKey: "unitMonthly" },
+  { key: "quarterly", billedKey: "billedQuarterly", unitKey: "unitQuarterly", sublabelKey: "quarterlySublabel" },
+  { key: "annual", billedKey: "billedAnnually", unitKey: "unitAnnual", badgeKey: "annualBadge" },
 ];
 
 const LUMEN_POS_PLANS = [
   {
-    id: "standard",
-    name: "Standard",
+    id: "basic",
     icon: Store,
-    pricing: { monthly: 99, quarterly: 250, annual: 900 },
+    pricing: {
+      monthly: { amount: 69 },
+      quarterly: { amount: 189, monthlyEquivalent: 63, savingsAmount: 18, savingsPercent: 8.7 },
+      annual: { amount: 690, monthlyEquivalent: 58, approximateMonthly: true, savingsAmount: 138 },
+    },
   },
   {
     id: "pro",
-    name: "Pro",
     icon: TrendingUp,
-    pricing: { monthly: 199, quarterly: 500, annual: 1800 },
+    pricing: {
+      monthly: { amount: 169 },
+      quarterly: { amount: 459, monthlyEquivalent: 153, savingsAmount: 48, savingsPercent: 9.5 },
+      annual: { amount: 1690, monthlyEquivalent: 141, approximateMonthly: true, savingsAmount: 338 },
+    },
     highlighted: true,
     includesAddons: true,
   },
   {
     id: "enterprise",
-    name: "Enterprise",
     icon: ShieldCheck,
-    pricing: { monthly: 399, quarterly: 1000, annual: 3600 },
+    pricing: {
+      monthly: { amount: 369 },
+      quarterly: { amount: 999, monthlyEquivalent: 333, savingsAmount: 108, savingsPercent: 9.8 },
+      annual: { amount: 3690, monthlyEquivalent: 308, approximateMonthly: true, savingsAmount: 738 },
+    },
     includesAddons: true,
   },
 ];
 
 const PLAN_FEATURES = ["f1", "f2", "f3", "f4"];
 
+function formatNumber(value, isSpanish) {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, isSpanish ? "." : ",");
+}
+
+function formatPercent(value, isSpanish) {
+  const formatted = value.toFixed(1);
+  return isSpanish ? formatted.replace(".", ",") : formatted;
+}
+
 export default function LumenPosPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { openContact } = useOutletContext();
   const reduceMotion = useReducedMotion();
   const [posBilling, setPosBilling] = useState("monthly");
   const [allVideos, setAllVideos] = useState(DEFAULT_SERVICE_VIDEOS);
   const billingPeriod = POS_BILLING_PERIODS.find(({ key }) => key === posBilling);
+  const isSpanish = (i18n.resolvedLanguage || i18n.language || "es").toLowerCase().startsWith("es");
 
   useEffect(() => {
     if (!isSupabaseConfigured) return undefined;
@@ -107,8 +126,8 @@ export default function LumenPosPage() {
       offers: {
         "@type": "AggregateOffer",
         priceCurrency: "BOB",
-        lowPrice: "99",
-        highPrice: "399",
+        lowPrice: "69",
+        highPrice: "369",
         offerCount: "3",
       },
       publisher: { "@type": "Organization", name: "Lumen", url: absoluteUrl("/") },
@@ -221,36 +240,78 @@ export default function LumenPosPage() {
 
         <div id="planes" className="mb-10 mt-12 scroll-mt-24 text-center sm:mt-16">
           <RevealText className="mb-5 font-display text-2xl font-extrabold sm:text-3xl">{t("site.anchors.planes")}</RevealText>
-          <div role="group" aria-label={t("website.pos.billing.label")} className="relative isolate mx-auto grid w-fit max-w-full grid-cols-3 gap-1 rounded-2xl border border-lumen-ice bg-lumen-snow p-1">
-            {POS_BILLING_PERIODS.map(({ key, discountKey }) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={posBilling === key}
-                onClick={() => setPosBilling(key)}
-                className="relative flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-semibold transition-colors hover:bg-lumen-ice/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark aria-pressed:text-lumen-snow sm:px-5 sm:text-sm"
-              >
-                {posBilling === key && (
-                  <motion.div
-                    layoutId={reduceMotion ? undefined : "posBillingActivePill"}
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-lumen-dark"
-                  />
-                )}
-                {t(`website.pos.billing.${key}`)}
-                {discountKey && (
-                  <span className="rounded-full bg-lumen-lime px-1.5 py-0.5 text-center text-[10px] leading-tight text-lumen-dark">
-                    {t(`website.pos.billing.${discountKey}`)}
-                  </span>
-                )}
-              </button>
-            ))}
+          <div
+            role="group"
+            aria-label={t("website.pos.billing.label")}
+            className="relative isolate mx-auto grid w-full max-w-xl grid-cols-[minmax(0,0.82fr)_minmax(0,1fr)_minmax(0,1.38fr)] gap-1 rounded-2xl border border-lumen-ice bg-lumen-snow p-1 sm:w-fit sm:max-w-full sm:grid-cols-3 sm:gap-1.5"
+          >
+            {POS_BILLING_PERIODS.map(({ key, sublabelKey, badgeKey }) => {
+              const isSelected = posBilling === key;
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setPosBilling(key)}
+                  className={`relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-2 py-2 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark sm:min-h-[3.75rem] sm:px-5 sm:py-2.5 sm:text-sm ${
+                    isSelected ? "text-lumen-snow" : "text-lumen-dark hover:bg-lumen-ice/35"
+                  }`}
+                >
+                  {isSelected && (
+                    <motion.div
+                      layoutId={reduceMotion ? undefined : "posBillingActivePill"}
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="pointer-events-none absolute inset-0 -z-10 rounded-xl bg-lumen-dark"
+                    />
+                  )}
+                  <span className="leading-tight">{t(`website.pos.billing.${key}`)}</span>
+                  {sublabelKey && (
+                    <span
+                      className={`text-[11px] font-medium leading-tight ${
+                        isSelected ? "text-lumen-snow/80" : "text-lumen-dark/70"
+                      }`}
+                    >
+                      {t(`website.pos.billing.${sublabelKey}`)}
+                    </span>
+                  )}
+                  {badgeKey && (
+                    <span className="rounded-full bg-lumen-lime px-2 py-0.5 text-center text-[10px] font-bold leading-tight text-lumen-dark sm:whitespace-nowrap sm:text-[11px]">
+                      {t(`website.pos.billing.${badgeKey}`)}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
 
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-5 xl:gap-8">
-          {LUMEN_POS_PLANS.map(({ id, name, icon: PlanIcon, pricing, highlighted, includesAddons }) => {
+          {LUMEN_POS_PLANS.map(({ id, icon: PlanIcon, pricing, highlighted, includesAddons }) => {
             const copy = `website.pos.plans.${id}`;
+            const planName = t(`${copy}.name`);
+            const activePricing = pricing[posBilling];
+            const formattedAmount = formatNumber(activePricing.amount, isSpanish);
+            const priceUnit = t(`website.pos.billing.${billingPeriod.unitKey}`);
+            const periodLabel = t(`website.pos.billing.${posBilling}`);
+            const formattedFullPrice = `Bs ${formattedAmount} ${priceUnit}`;
+            const monthlyEquivalentText = activePricing.monthlyEquivalent
+              ? `${activePricing.approximateMonthly ? "~" : ""}Bs ${formatNumber(activePricing.monthlyEquivalent, isSpanish)}${t("website.pos.billing.perMonthShort")}`
+              : null;
+            const savingsText = activePricing.savingsAmount
+              ? activePricing.savingsPercent
+                ? t("website.pos.billing.saveAmountPercent", {
+                    amount: formatNumber(activePricing.savingsAmount, isSpanish),
+                    percent: formatPercent(activePricing.savingsPercent, isSpanish),
+                  })
+                : t("website.pos.billing.saveAmount", {
+                    amount: formatNumber(activePricing.savingsAmount, isSpanish),
+                  })
+              : null;
+            const planMessage = t("website.pos.planContactMsg", {
+              plan: planName,
+              period: periodLabel,
+              price: formattedFullPrice,
+            });
 
             return (
               <SpotlightCard
@@ -274,31 +335,56 @@ export default function LumenPosPage() {
                   <span className={`grid size-12 shrink-0 place-items-center rounded-2xl ${highlighted ? "bg-lumen-ice/15" : "bg-lumen-ice/40"}`}>
                     <PlanIcon aria-hidden="true" className="size-6" />
                   </span>
-                  <h3 className="text-2xl font-bold">{name}</h3>
+                  <h3 className="text-2xl font-bold">{planName}</h3>
                 </div>
 
-                <p className="mb-8 text-sm leading-relaxed opacity-85">{t(`${copy}.desc`)}</p>
+                <p className="mb-6 text-sm leading-relaxed opacity-85 lg:min-h-[3.75rem]">{t(`${copy}.desc`)}</p>
 
                 <div className="mb-8">
-                  <div className="flex items-baseline gap-2">
+                  <div className="flex flex-wrap items-baseline gap-x-1.5 gap-y-1">
                     <span className="text-sm font-semibold opacity-85">Bs</span>
-                    <span className="inline-grid min-h-[1.12em] overflow-hidden text-5xl font-extrabold tabular-nums tracking-tight">
+                    <span className="inline-grid min-h-[1.12em] overflow-hidden text-4xl font-extrabold tabular-nums tracking-tight sm:text-5xl lg:text-[2.75rem] xl:text-5xl">
                       <AnimatePresence initial={false} mode="wait">
                         <motion.span
                           key={`${id}-${posBilling}`}
                           initial={reduceMotion ? false : { opacity: 0, y: 14 }}
                           animate={{ opacity: 1, y: 0 }}
                           exit={reduceMotion ? undefined : { opacity: 0, y: -14 }}
-                          transition={{ duration: reduceMotion ? 0 : 0.22 }}
+                          transition={{ duration: reduceMotion ? 0 : 0.2 }}
                         >
-                          {pricing[posBilling].toLocaleString()}
+                          {formattedAmount}
                         </motion.span>
                       </AnimatePresence>
                     </span>
+                    <span className="whitespace-nowrap text-sm font-semibold opacity-80">
+                      {priceUnit}
+                    </span>
                   </div>
-                  <p className="mt-2 text-sm font-medium opacity-85">
-                    {t(`website.pos.billing.${billingPeriod.billedKey}`)}
-                  </p>
+
+                  <div className="mt-2.5 flex min-h-[3.5rem] flex-col items-start justify-start gap-2">
+                    {posBilling === "monthly" ? (
+                      <p className="text-sm font-medium opacity-80">
+                        {t("website.pos.billing.billedMonthly")}
+                      </p>
+                    ) : (
+                      <>
+                        <p className="text-sm font-semibold tabular-nums opacity-85">
+                          {monthlyEquivalentText}
+                        </p>
+                        {savingsText && (
+                          <span
+                            className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold tabular-nums leading-tight ${
+                              highlighted
+                                ? "bg-lumen-lime/15 text-lumen-lime ring-1 ring-inset ring-lumen-lime/35"
+                                : "bg-lumen-lime/45 text-lumen-dark ring-1 ring-inset ring-lumen-dark/15"
+                            }`}
+                          >
+                            {savingsText}
+                          </span>
+                        )}
+                      </>
+                    )}
+                  </div>
                 </div>
 
                 <div className={`mb-8 h-px w-full ${highlighted ? "bg-lumen-ice/30" : "bg-lumen-ice"}`} />
@@ -332,7 +418,7 @@ export default function LumenPosPage() {
                 <MagneticButton className="mt-auto">
                   <button
                     type="button"
-                    onClick={() => openContact({ service: "pos", message: t("website.pos.contactMsg") })}
+                    onClick={() => openContact({ service: "pos", message: planMessage })}
                     className={`w-full rounded-2xl px-3 py-4 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${
                       highlighted
                         ? "bg-lumen-lime text-lumen-dark hover:bg-lumen-ice focus-visible:outline-lumen-lime"
@@ -340,6 +426,7 @@ export default function LumenPosPage() {
                     }`}
                   >
                     {t("website.pos.cta")}
+                    <span className="sr-only"> — {planName}</span>
                   </button>
                 </MagneticButton>
               </SpotlightCard>

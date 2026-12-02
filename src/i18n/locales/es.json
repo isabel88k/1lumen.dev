@@ -7,7 +7,7 @@
     "lines": {
       "pos": {
         "title": "Lumen POS",
-        "summary": "Producto listo · desde Bs 99/mes"
+        "summary": "Producto listo · desde Bs 69/mes"
       },
       "web": {
         "title": "Web",
@@ -44,7 +44,7 @@
     },
     "home": {
       "linesTitle": "Soluciones de Lumen",
-      "posPrice": "Planes desde Bs 99/mes",
+      "posPrice": "Planes desde Bs 69/mes",
       "posCta": "Conocer Lumen POS",
       "contactCta": "Contáctanos",
       "fromStock": "El catálogo y el menú se actualizan directamente desde el stock de Lumen POS.",
@@ -375,9 +375,15 @@
         "label": "Periodo de facturación",
         "monthly": "Mensual",
         "quarterly": "Trimestral",
+        "quarterlySublabel": "3 meses",
         "annual": "Anual",
-        "save15": "Ahorra 15%",
-        "save25": "Ahorra 25%",
+        "annualBadge": "2 meses gratis · -16,7%",
+        "unitMonthly": "/ mes",
+        "unitQuarterly": "total",
+        "unitAnnual": "/ año",
+        "perMonthShort": "/mes",
+        "saveAmount": "Ahorra Bs {{amount}}",
+        "saveAmountPercent": "Ahorra Bs {{amount}} · -{{percent}}%",
         "billedMonthly": "Facturado mensualmente",
         "billedQuarterly": "Facturado cada 3 meses",
         "billedAnnually": "Facturado anualmente"
@@ -385,8 +391,10 @@
       "popular": "Más Popular",
       "cta": "Reservar mi prueba gratuita",
       "contactMsg": "Quiero reservar mi prueba gratuita de Lumen POS",
+      "planContactMsg": "¡Hola! Quiero reservar mi prueba gratuita de Lumen POS — Plan {{plan}} ({{period}}: {{price}}).",
       "plans": {
-        "standard": {
+        "basic": {
+          "name": "Básico",
           "desc": "Ideal para tiendas nuevas o 1 sola caja",
           "f1": "Caja, punto de venta y registro de ventas",
           "f2": "Control básico de inventario y reportes",
@@ -394,13 +402,15 @@
           "f4": "Soporte estándar"
         },
         "pro": {
+          "name": "Pro",
           "desc": "Ideal para restaurantes, cafeterías y tiendas que venden online",
-          "f1": "Todo lo del plan Standard",
+          "f1": "Todo lo del plan Básico",
           "f2": "Reportes avanzados y métricas",
           "f3": "Hasta 5 usuarios",
           "f4": "Soporte prioritario"
         },
         "enterprise": {
+          "name": "Enterprise",
           "desc": "Ideal para negocios en crecimiento o varias sucursales",
           "f1": "Todo lo del plan Pro",
           "f2": "Gestión de múltiples sucursales",
@@ -477,7 +487,7 @@
     "homeTitle": "Lumen | Software & Web Studio — Desarrollo Web, Apps y Lumen POS en Bolivia",
     "homeDescription": "Estudio de desarrollo web, software a medida, Lumen POS y marketing digital en Santa Cruz de la Sierra, Bolivia. Creamos sistemas y sitios que impulsan tu negocio.",
     "posTitle": "Lumen POS — Sistema de Caja, Inventario y Catálogo Online | Lumen",
-    "posDescription": "Sistema de punto de venta, control de caja, inventario en tiempo real, catálogo online y menú digital QR para negocios en Bolivia. Planes desde Bs 99/mes.",
+    "posDescription": "Sistema de punto de venta, control de caja, inventario en tiempo real, catálogo online y menú digital QR para negocios en Bolivia. Planes desde Bs 69/mes.",
     "projectsTitle": "Proyectos Publicados — Portafolio de Software y Web | Lumen",
     "projectsDescription": "Explora proyectos reales desarrollados por Lumen: plataformas web, sistemas clínicos, portales educativos y aplicaciones a medida."
   },
