@@ -1,11 +1,12 @@
 /* eslint-disable react/prop-types -- Props are documented with JSDoc. */
 import { useEffect, useState } from "react";
-import { ArrowRight, CalendarDays, Camera, Check, CodeXml, Film, Globe, LayoutTemplate, Megaphone, MessageCircle, Palette, PanelsTopLeft, Search, ShoppingBag } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, CodeXml, Film, Globe, LayoutTemplate, Megaphone, MessageCircle, Palette, PanelsTopLeft, Search, ShoppingBag } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useOutletContext } from "react-router-dom";
 import DemoVideoFrame from "../components/DemoVideoFrame";
 import SeoHead from "../components/SeoHead";
 import ServiceContactBanner from "../components/ServiceContactBanner";
+import ServicePageHeader from "../components/ServicePageHeader";
 import { absoluteUrl, buildBreadcrumbSchema } from "../config/site";
 import { DEFAULT_SERVICE_VIDEOS } from "../data/serviceDemos";
 import { isSupabaseConfigured } from "../supabase";
@@ -22,13 +23,12 @@ const SERVICES = {
   redes: { icon: Megaphone },
   "seo-ads": { icon: Search },
   branding: { icon: Palette },
-  audiovisual: { icon: Camera },
 };
 
 /** @param {{ line: { key: string, path: string, sections: string[] } }} props */
 export default function ServicePage({ line }) {
   const { t } = useTranslation();
-  const { openContact } = useOutletContext();
+  const { openContact, cookieBannerOpen } = useOutletContext();
   const [allVideos, setAllVideos] = useState(DEFAULT_SERVICE_VIDEOS);
 
   useEffect(() => {
@@ -77,7 +77,7 @@ export default function ServicePage({ line }) {
   ];
 
   return (
-    <div className="bg-white px-[5%] pb-20 pt-32 text-lumen-dark sm:pb-28 sm:pt-40 xl:px-14">
+    <div className="bg-white pt-[71px] text-lumen-dark">
       <SeoHead
         title={`${title} | Lumen`}
         description={description}
@@ -85,26 +85,17 @@ export default function ServicePage({ line }) {
         jsonLd={serviceSchemas}
       />
 
-      <div className="mx-auto max-w-6xl">
-        <header className="mb-11 max-w-4xl sm:mb-16">
-          {line.key !== "marketing" && (
-            <p className="mb-4 inline-flex rounded-full bg-lumen-snow px-3.5 py-2 text-xs font-bold uppercase tracking-wide ring-1 ring-lumen-ice">
-              {t(`${header}.badge`)}
-            </p>
-          )}
-          <h1 className="text-balance font-display text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-6xl">{title}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-lumen-dark/80">{description}</p>
-          <ul className="mt-6 flex flex-wrap gap-2.5">
-            {line.sections.map((id) => (
-              <li key={id}>
-                <Link to={`#${id}`} className="inline-flex min-h-10 items-center rounded-full border border-lumen-ice bg-lumen-snow px-3.5 py-2 text-sm font-semibold hover:border-lumen-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark">
-                  {t(`site.anchors.${id}`)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </header>
+      <ServicePageHeader
+        service={line.key}
+        sections={line.sections}
+        cookieBannerOpen={cookieBannerOpen}
+        onQuote={() => openContact({
+          service: line.key,
+          message: t("site.modal.request", { service: title }),
+        })}
+      />
 
+      <div className="mx-auto w-[90%] max-w-6xl pb-20 pt-8 sm:pb-28 sm:pt-12">
         <div className="divide-y divide-lumen-ice border-y border-lumen-ice">
           {line.sections.map((id, index) => {
             const { icon, quote } = SERVICES[id];

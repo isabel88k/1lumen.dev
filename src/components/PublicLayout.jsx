@@ -70,7 +70,7 @@ export default function PublicLayout() {
       <Navbar onContact={() => openContact()} />
       <main id="contenido-principal" tabIndex={-1}>
         <Suspense fallback={<div aria-hidden="true" className="min-h-[65svh]" />}>
-          <Outlet context={{ openContact }} />
+          <Outlet context={{ openContact, cookieBannerOpen }} />
           <RouteScroll />
         </Suspense>
       </main>

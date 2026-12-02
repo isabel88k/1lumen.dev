@@ -31,7 +31,6 @@ export const SERVICE_VIDEO_SLOTS = {
       { key: "redes", label: "Gestión de Redes Sociales" },
       { key: "seo-ads", label: "SEO & Google Ads" },
       { key: "branding", label: "Diseño Gráfico & Branding" },
-      { key: "audiovisual", label: "Fotografía y Video" },
       { key: "extra", label: "Video adicional en Marketing" },
     ],
   },

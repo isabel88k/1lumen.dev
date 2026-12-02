@@ -138,7 +138,7 @@ export default function DemoVideoFrame({
             playsInline
             muted
             loop
-            preload="none"
+            preload="metadata"
           >
             {sourcesReady && resolvedWebm && <source src={resolvedWebm} type="video/webm" />}
             {sourcesReady && resolvedMp4 && <source src={resolvedMp4} type="video/mp4" />}

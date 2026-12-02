@@ -7,7 +7,9 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import { PROJECTS_PATH, SERVICE_LINES } from "../utils/navigation";
 
 const FOCUS = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark";
-const NAV_LINK = `inline-flex min-h-10 items-center gap-2 rounded-lg px-2.5 text-sm font-semibold transition-colors hover:bg-lumen-ice/35 aria-[current=page]:bg-lumen-ice/50 ${FOCUS}`;
+const SERVICE_FOCUS = "focus-visible:bg-lumen-ice/50 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-lumen-dark/60";
+const NAV_LINK = "inline-flex min-h-10 items-center gap-2 px-2.5 text-sm font-semibold transition-colors hover:bg-lumen-ice/35 aria-[current=page]:bg-lumen-ice/50";
+const ROUTE_PILL = `${NAV_LINK} rounded-full after:size-1.5 after:shrink-0 after:rounded-full after:bg-lumen-lime after:opacity-0 after:ring-1 after:ring-lumen-dark/25 aria-[current=page]:text-lumen-dark aria-[current=page]:after:opacity-100 ${SERVICE_FOCUS}`;
 const CONTACT_BUTTON = `inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-lumen-lime px-4 py-2.5 text-sm font-bold hover:bg-lumen-ice ${FOCUS}`;
 
 /** @param {{ onContact: () => void }} props */
@@ -92,48 +94,52 @@ export default function Navbar({ onContact }) {
           className={`${mobileOpen ? "grid" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-71px)] gap-3 overflow-y-auto border-b border-lumen-ice bg-lumen-snow px-[5%] pb-5 pt-3 shadow-lg shadow-lumen-dark/10 lg:static lg:flex lg:max-h-none lg:items-center lg:gap-0 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}
         >
           <ul className="grid gap-1 lg:flex lg:items-center lg:gap-0 xl:gap-2">
-            {SERVICE_LINES.map(({ key, path, sections }) => (
-              <li key={key} className="relative min-w-0">
-                <div className="flex items-center">
-                  <NavLink to={path} end onClick={closeNavigation} className={`${NAV_LINK} flex-1 whitespace-nowrap lg:flex-none`}>
-                    {key === "pos" && <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-lumen-lime ring-1 ring-lumen-dark/25" />}
-                    {t(`site.lines.${key}.title`)}
-                  </NavLink>
-                  <button
-                    type="button"
-                    aria-label={t("site.navigation.toggle", { section: t(`site.lines.${key}.title`) })}
-                    aria-controls={`nav-${key}`}
-                    aria-expanded={openGroup === key}
-                    onClick={(event) => {
-                      groupButton.current = event.currentTarget;
-                      setOpenGroup((current) => current === key ? null : key);
-                    }}
-                    className={`grid size-10 shrink-0 place-items-center rounded-lg hover:bg-lumen-ice/45 lg:size-7 ${FOCUS}`}
+            {SERVICE_LINES.map(({ key, path, sections }) => {
+              const serviceFocus = key === "pos" ? FOCUS : SERVICE_FOCUS;
+
+              return (
+                <li key={key} className="relative min-w-0">
+                  <div className="flex items-center">
+                    <NavLink to={path} end onClick={closeNavigation} className={`flex-1 whitespace-nowrap lg:flex-none ${key === "pos" ? `${NAV_LINK} rounded-lg ${FOCUS}` : ROUTE_PILL}`}>
+                      {key === "pos" && <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-lumen-lime ring-1 ring-lumen-dark/25" />}
+                      {t(`site.lines.${key}.title`)}
+                    </NavLink>
+                    <button
+                      type="button"
+                      aria-label={t("site.navigation.toggle", { section: t(`site.lines.${key}.title`) })}
+                      aria-controls={`nav-${key}`}
+                      aria-expanded={openGroup === key}
+                      onClick={(event) => {
+                        groupButton.current = event.currentTarget;
+                        setOpenGroup((current) => current === key ? null : key);
+                      }}
+                      className={`grid size-10 shrink-0 place-items-center rounded-lg hover:bg-lumen-ice/45 lg:size-7 ${key === "pos" ? FOCUS : `${SERVICE_FOCUS} aria-expanded:bg-lumen-ice/50`}`}
+                    >
+                      <ChevronDown aria-hidden="true" className={`size-4 motion-safe:transition-transform ${openGroup === key ? "rotate-180" : ""}`} />
+                    </button>
+                  </div>
+                  <ul
+                    id={`nav-${key}`}
+                    hidden={openGroup !== key}
+                    className="my-1 space-y-1 rounded-xl border border-lumen-ice bg-white p-1.5 lg:absolute lg:left-0 lg:top-full lg:z-10 lg:mt-2 lg:w-max lg:min-w-56 lg:max-w-72 lg:p-2 lg:shadow-xl lg:shadow-lumen-dark/10"
                   >
-                    <ChevronDown aria-hidden="true" className={`size-4 motion-safe:transition-transform ${openGroup === key ? "rotate-180" : ""}`} />
-                  </button>
-                </div>
-                <ul
-                  id={`nav-${key}`}
-                  hidden={openGroup !== key}
-                  className="my-1 space-y-1 rounded-xl border border-lumen-ice bg-white p-1.5 lg:absolute lg:left-0 lg:top-full lg:z-10 lg:mt-2 lg:w-max lg:min-w-56 lg:max-w-72 lg:p-2 lg:shadow-xl lg:shadow-lumen-dark/10"
-                >
-                  {sections.map((id) => (
-                    <li key={id}>
-                      <Link
-                        to={`${path}#${id}`}
-                        onClick={closeNavigation}
-                        className={`block rounded-lg px-3 py-2.5 text-sm leading-snug transition-colors hover:bg-lumen-snow ${FOCUS}`}
-                      >
-                        {t(`site.anchors.${id}`)}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
+                    {sections.map((id) => (
+                      <li key={id}>
+                        <Link
+                          to={`${path}#${id}`}
+                          onClick={closeNavigation}
+                          className={`block rounded-lg px-3 py-2.5 text-sm leading-snug transition-colors hover:bg-lumen-snow ${serviceFocus}`}
+                        >
+                          {t(`site.anchors.${id}`)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
             <li>
-              <NavLink to={PROJECTS_PATH} end onClick={closeNavigation} className={NAV_LINK}>{t("site.projects.title")}</NavLink>
+              <NavLink to={PROJECTS_PATH} end onClick={closeNavigation} className={ROUTE_PILL}>{t("site.projects.title")}</NavLink>
             </li>
           </ul>
           <button type="button" onClick={showContact} className={`${CONTACT_BUTTON} w-fit lg:hidden`}>

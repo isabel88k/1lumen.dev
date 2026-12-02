@@ -21,7 +21,7 @@
       },
       "marketing": {
         "title": "Marketing",
-        "summary": "Social media, ads, branding, photo, and video",
+        "summary": "Social media, SEO, Google Ads, and branding",
         "description": "We help you communicate what your business does and reach people looking for your services."
       }
     },
@@ -37,11 +37,10 @@
       "catalogo-whatsapp": "WhatsApp Catalog",
       "reservas": "Bookings & Appointments",
       "crm": "Dashboards & CRM",
-      "medida": "Custom Software & Apps",
+      "medida": "Custom Apps",
       "redes": "Social Media",
       "seo-ads": "SEO & Google Ads",
-      "branding": "Graphic Design & Branding",
-      "audiovisual": "Photography & Video"
+      "branding": "Design & Branding"
     },
     "home": {
       "linesTitle": "Lumen Solutions",
@@ -101,17 +100,35 @@
       "company": "Company",
       "direct": "Direct contact"
     },
+    "serviceHeader": {
+      "quote": "Get a project quote",
+      "quickQuote": "Get a quote",
+      "sections": "Service index",
+      "variantLabel": "Header design",
+      "card": "Card",
+      "compact": "Compact"
+    },
     "servicePages": {
       "web": {
         "title": "Custom Web Development",
-        "badge": "Custom project · One-time quote"
+        "badge": "Lumen Web · Custom sites",
+        "headline": "Websites designed to sell.",
+        "accent": "sell",
+        "subtitle": "Fast, mobile-first sites built to bring in inquiries."
       },
       "apps": {
         "title": "Custom Apps & Software",
-        "badge": "Custom software · One-time quote"
+        "badge": "Lumen Apps · Software",
+        "headline": "Your operations under control.",
+        "accent": "control",
+        "subtitle": "Custom apps, dashboards, and booking systems to move beyond scattered spreadsheets."
       },
       "marketing": {
-        "title": "Marketing, Design & Visual Production"
+        "title": "Digital Marketing & Branding",
+        "badge": "Lumen Marketing",
+        "headline": "Get found. Get chosen.",
+        "accent": "chosen",
+        "subtitle": "Social media, Google Ads, and branding built to attract real customers."
       }
     },
     "serviceDetails": {
@@ -203,15 +220,6 @@
           "Colors, typography, and visual direction",
           "Graphic assets for digital and print channels",
           "Usage guidelines for a consistent brand"
-        ]
-      },
-      "audiovisual": {
-        "title": "Photography & Video",
-        "description": "Create images and videos that clearly show your products, services, and processes on your site and social channels.",
-        "benefits": [
-          "Product and business photography",
-          "Video for campaigns, websites, and social media",
-          "Editing tailored to each channel’s format"
         ]
       }
     },

@@ -64,8 +64,8 @@ dialog[open] {
 
 @media (width < 768px) {
   .hero-layout {
-    min-height: calc(100svh - 71px);
-    height: auto;
+    height: calc(100svh - 71px);
+    min-height: 26.25rem;
   }
 
   .hero-layout > figure {

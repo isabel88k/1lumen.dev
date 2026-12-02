@@ -21,7 +21,7 @@
       },
       "marketing": {
         "title": "Marketing",
-        "summary": "Redes, Ads, branding, foto y video",
+        "summary": "Redes sociales, SEO, Google Ads y branding",
         "description": "Te ayudamos a comunicar lo que hace tu negocio y a llegar a las personas que buscan tus servicios."
       }
     },
@@ -37,11 +37,10 @@
       "catalogo-whatsapp": "Catálogo WhatsApp",
       "reservas": "Reservas y Citas",
       "crm": "Paneles y CRM",
-      "medida": "Software y Apps a Medida",
+      "medida": "Apps a Medida",
       "redes": "Redes Sociales",
       "seo-ads": "SEO & Google Ads",
-      "branding": "Diseño Gráfico & Branding",
-      "audiovisual": "Fotografía y Video"
+      "branding": "Diseño & Branding"
     },
     "home": {
       "linesTitle": "Soluciones de Lumen",
@@ -101,17 +100,35 @@
       "company": "Empresa",
       "direct": "Contacto directo"
     },
+    "serviceHeader": {
+      "quote": "Cotizar proyecto",
+      "quickQuote": "Cotizar",
+      "sections": "Índice de servicios",
+      "variantLabel": "Diseño del encabezado",
+      "card": "Tarjeta",
+      "compact": "Compacta"
+    },
     "servicePages": {
       "web": {
         "title": "Desarrollo Web a Medida",
-        "badge": "Proyecto a medida · Cotización única"
+        "badge": "Lumen Web · A medida",
+        "headline": "Páginas diseñadas para vender.",
+        "accent": "vender",
+        "subtitle": "Sitios rápidos, pensados para celular y listos para generar consultas."
       },
       "apps": {
         "title": "Apps y Software a Medida",
-        "badge": "Software a medida · Cotización única"
+        "badge": "Lumen Apps · Software",
+        "headline": "Tu operación bajo control.",
+        "accent": "control",
+        "subtitle": "Apps, paneles internos y reservas a medida para dejar atrás el Excel y el caos."
       },
       "marketing": {
-        "title": "Marketing, Diseño y Audiovisual"
+        "title": "Marketing Digital y Branding",
+        "badge": "Lumen Marketing",
+        "headline": "Haz que te encuentren y te elijan.",
+        "accent": "elijan",
+        "subtitle": "Redes sociales, Google Ads y branding enfocados en atraer clientes reales."
       }
     },
     "serviceDetails": {
@@ -203,15 +220,6 @@
           "Definición de colores, tipografía y estilo visual",
           "Piezas gráficas para canales digitales e impresos",
           "Criterios de uso para mantener la coherencia de la marca"
-        ]
-      },
-      "audiovisual": {
-        "title": "Fotografía y Video",
-        "description": "Produce imágenes y videos que muestren tus productos, servicios y procesos con claridad en tu web y tus redes.",
-        "benefits": [
-          "Fotografía de producto y del negocio",
-          "Videos para campañas, redes y páginas web",
-          "Edición adaptada al formato de cada canal"
         ]
       }
     },

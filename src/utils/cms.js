@@ -61,7 +61,7 @@ export async function fetchPublicProjects({ force = false } = {}) {
       return staticProjects;
     }
 
-    const normalized = data.map(normalizeProject);
+    const normalized = data.length ? data.map(normalizeProject) : staticProjects;
     projectsCache = { data: normalized, at: now };
     return normalized;
   } catch {
